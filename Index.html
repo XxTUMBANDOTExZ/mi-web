@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melon Inmobiliaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #173f30;
+      --melon: #e8a96b;
+      --linea: #dfe5e1;
+      --tinta: #1d2421;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 300 16px/1.6 Jost, sans-serif; color: var(--tinta); background: #fff; }
+    h1, h2, h3, .marca { font-family: 'Cormorant Garamond', serif; color: var(--verde); line-height: 1.15; }
+    h1 { font-size: clamp(2.6rem, 9vw, 5rem); }
+    h2 { font-size: 2.1rem; margin: 32px 0 16px; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--melon); outline-offset: 2px; }
+
+    header {
+      position: sticky; top: 0; z-index: 5; background: #fff;
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 16px; border-bottom: 1px solid var(--linea);
+    }
+    .icono { background: none; border: 0; font-size: 1.7rem; color: var(--verde); }
+    .marca { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-style: italic; text-decoration: none; }
+
+    nav {
+      position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(290px, 82vw);
+      background: var(--verde); padding: 24px;
+      transform: translateX(-100%); visibility: hidden; transition: .25s;
+    }
+    nav.abierto { transform: none; visibility: visible; }
+    nav a { display: block; color: #fff; text-decoration: none; padding: 13px 0; border-bottom: 1px solid #ffffff25; }
+    nav a.activo { color: var(--melon); }
+    #velo { position: fixed; inset: 0; z-index: 10; background: #0007; }
+
+    main { max-width: 1100px; margin: auto; padding: 0 18px 60px; }
+    .portada { text-align: center; padding: 56px 0 24px; }
+    .portada p { margin: 12px 0 24px; }
+    .boton {
+      display: inline-block; background: var(--verde); color: #fff;
+      border: 1px solid var(--verde); border-radius: 4px;
+      padding: 11px 24px; text-decoration: none;
+    }
+    .boton.claro { background: #fff; color: var(--verde); }
+
+    input, select, textarea {
+      width: 100%; padding: 11px; border: 1px solid var(--linea);
+      border-radius: 4px; background: #fff;
+    }
+    .filtros { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0; }
+    .categorias button { white-space: nowrap; padding: 6px 18px; border-radius: 30px; border: 1px solid var(--linea); background: #fff; }
+    .categorias button.activo { background: var(--verde); color: #fff; }
+
+    .rejilla { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .ficha { border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; position: relative; }
+    .ficha img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; cursor: pointer; }
+    .ficha div { padding: 14px; }
+    .ficha h3 { font-size: 1.4rem; }
+    .precio { font-weight: 500; font-size: 1.25rem; }
+    .corazon {
+      position: absolute; top: 10px; right: 10px; border: 0; border-radius: 30px;
+      background: #fff; padding: 5px 12px; color: var(--verde);
+    }
+    .corazon.si { color: #c0392b; }
+    .vacio { padding: 30px; text-align: center; border: 1px dashed var(--linea); }
+
+    form { display: grid; gap: 14px; max-width: 620px; }
+    dialog { margin: auto; width: min(620px, 94vw); max-height: 90vh; border: 0; border-radius: 10px; padding: 22px; }
+    dialog::backdrop { background: #000a; }
+    dialog img { width: 100%; border-radius: 6px; margin: 12px 0; }
+    .desc { white-space: pre-line; margin: 12px 0 18px; }
+    iframe { width: 100%; height: 340px; border: 0; margin-top: 18px; }
+    footer { background: var(--verde); color: #fff; text-align: center; padding: 26px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="icono" id="abrir" aria-label="Abrir menú">☰</button>
+    <a href="#home" class="marca">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M2 17h36a18 18 0 0 1-36 0z" fill="#173f30"/>
+        <path d="M6 17h28a14 14 0 0 1-28 0z" fill="#e8a96b"/>
+        <path d="M9 17 20 5l11 12z" fill="#173f30"/>
+        <path d="M17 17v-5h6v5z" fill="#fff"/>
+      </svg>
+      Melon Inmobiliaria
+    </a>
+  </header>
+
+  <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#venta">Propiedades en venta</a>
+    <a href="#vender">Vender propiedad</a>
+    <a href="#favoritos">Favoritos</a>
+    <a href="#info">Sobre Melon</a>
+    <a href="#donde">Dónde estamos</a>
+  </nav>
+  <div id="velo" hidden></div>
+
+  <main>
+    <section id="home">
+      <div class="portada">
+        <h1>Melon Inmobiliaria</h1>
+        <p>Encuentra tu próxima casa o publica la tuya.</p>
+        <a class="boton" href="#venta">Ver propiedades</a>
+        <a class="boton claro" href="#vender">Publicar la mía</a>
+      </div>
+      <h2>Recomendadas para ti</h2>
+      <div class="rejilla" id="recomendadas"></div>
+    </section>
+
+    <section id="venta">
+      <h2>Propiedades en venta</h2>
+      <div class="filtros">
+        <input id="buscar" type="search" placeholder="Ciudad, calle o palabra" aria-label="Buscar">
+        <input id="maximo" type="number" min="0" placeholder="Precio máximo (€)" aria-label="Precio máximo">
+        <input id="minimo" type="number" min="0" placeholder="Metros mínimos" aria-label="Metros mínimos">
+        <select id="orden" aria-label="Ordenar">
+          <option value="nuevo">Más recientes</option>
+          <option value="barato">Más baratas</option>
+          <option value="likes">Con más me gusta</option>
+        </select>
+      </div>
+      <div class="categorias" id="categorias"></div>
+      <div class="rejilla" id="lista"></div>
+    </section>
+
+    <section id="vender">
+      <h2>Vender propiedad</h2>
+      <p>Todos los campos son obligatorios. Tu nombre y teléfono serán visibles para cualquiera.</p><br>
+      <form id="formulario">
+        <input name="titulo" placeholder="Título del anuncio" maxlength="80" required>
+        <select name="tipo" required><option value="">Tipo de propiedad</option></select>
+        <input name="ciudad" placeholder="Ciudad" maxlength="60" required>
+        <input name="direccion" placeholder="Zona o dirección" maxlength="120" required>
+        <input name="precio" type="number" min="1" placeholder="Precio (€)" required>
+        <input name="metros" type="number" min="1" placeholder="Metros cuadrados" required>
+        <input name="habitaciones" type="number" min="0" max="99" placeholder="Habitaciones (0 si no tiene)" required>
+        <input name="banos" type="number" min="0" max="99" placeholder="Baños (0 si no tiene)" required>
+        <textarea name="descripcion" rows="5" maxlength="1500" placeholder="Descripción" required></textarea>
+        <input name="nombre" placeholder="Tu nombre" maxlength="60" required>
+        <input name="telefono" type="tel" pattern="[+0-9 ]{9,20}" placeholder="Teléfono" required>
+        <label>Foto principal <input id="foto" type="file" accept="image/*" required></label>
+        <button class="boton" id="publicar">Publicar anuncio</button>
+        <p id="aviso" role="status"></p>
+      </form>
+    </section>
+
+    <section id="favoritos">
+      <h2>Favoritos</h2>
+      <div class="rejilla" id="guardadas"></div>
+    </section>
+
+    <section id="info">
+      <h2>Sobre Melon</h2>
+      <p>Melon Inmobiliaria es un tablón donde particulares publican y encuentran propiedades. Tú pones el anuncio, los interesados te llaman directamente y cerráis el trato entre vosotros.</p><br>
+      <p>Pulsa el corazón de un anuncio para darle me gusta y guardarlo en favoritos. Cuantos más guardes, mejores serán tus recomendaciones.</p>
+    </section>
+
+    <section id="donde">
+      <h2>Dónde estamos</h2>
+      <p>Plaza de los Reyes Católicos, 14<br>03440 Ibi, Alicante</p>
+      <iframe title="Mapa de Ibi" loading="lazy" src="https://www.google.com/maps?q=Ibi,Alicante&output=embed"></iframe>
+    </section>
+  </main>
+
+  <dialog id="detalle"></dialog>
+  <footer>Melon Inmobiliaria, Ibi (Alicante)</footer>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const tipos = ['Piso', 'Casa', 'Chalet', 'Ático', 'Local', 'Terreno', 'Garaje'];
+    let datos = [];
+    let categoria = 'Todo';
+
+    let uid = localStorage.getItem('melon-uid');
+    if (!uid) {
+      uid = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('melon-uid', uid);
+    }
+
+    // Evita que un anuncio pueda inyectar código
+    const limpio = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const euros = (n) => n.toLocaleString('es-ES') + ' €';
+
+    async function api(url, opciones = {}) {
+      const r = await fetch(url, {
+        ...opciones,
+        headers: { 'Content-Type': 'application/json', 'x-usuario': uid }
+      });
+      if (!r.ok) {
+        const e = await r.json().catch(() => ({}));
+        throw new Error(e.error || 'No se ha podido completar. Inténtalo de nuevo.');
+      }
+      return r.status === 204 ? null : r.json();
+    }
+
+    const corazon = (p) =>
+      `<button class="corazon ${p.liked ? 'si' : ''}" data-like="${p.id}" aria-label="Me gusta" aria-pressed="${p.liked}">♥ ${p.likes}</button>`;
+
+    const ficha = (p) => `
+      <article class="ficha">
+        <img src="/api/foto/${p.id}" alt="${limpio(p.titulo)}" data-ver="${p.id}" loading="lazy">
+        ${corazon(p)}
+        <div>
+          <p class="precio">${euros(p.precio)}</p>
+          <h3>${limpio(p.titulo)}</h3>
+          <p>${limpio(p.ciudad)}, ${p.metros} m², ${p.habitaciones} hab.</p>
+          <button class="boton claro" data-ver="${p.id}">Ver anuncio</button>
+        </div>
+      </article>`;
+
+    const pintar = (donde, lista, vacio) => {
+      $(donde).innerHTML = lista.length ? lista.map(ficha).join('') : `<p class="vacio">${vacio}</p>`;
+    };
+
+    function recomendar() {
+      const gustos = datos.filter((p) => p.liked);
+      const puntos = (p) =>
+        gustos.reduce((s, g) => s + (g.tipo === p.tipo) * 2 + (g.ciudad.toLowerCase() === p.ciudad.toLowerCase()) * 3, 0) + p.likes / 10;
+      return datos.filter((p) => !p.liked && !p.mia).sort((a, b) => puntos(b) - puntos(a)).slice(0, 6);
+    }
+
+    function render() {
+      const q = $('#buscar').value.toLowerCase();
+      const max = Number($('#maximo').value) || Infinity;
+      const min = Number($('#minimo').value) || 0;
+      const orden = $('#orden').value;
+      const lista = datos.filter((p) =>
+        (categoria === 'Todo' || p.tipo === categoria) &&
+        p.precio <= max && p.metros >= min &&
+        `${p.titulo} ${p.ciudad} ${p.direccion} ${p.descripcion}`.toLowerCase().includes(q)
+      );
+      if (orden === 'barato') lista.sort((a, b) => a.precio - b.precio);
+      if (orden === 'likes') lista.sort((a, b) => b.likes - a.likes);
+
+      pintar('#lista', lista, 'No hay anuncios con esos filtros.');
+      pintar('#recomendadas', recomendar(), 'Aún no hay recomendaciones. Vuelve cuando haya más anuncios.');
+      pintar('#guardadas', datos.filter((p) => p.liked), 'Pulsa el corazón de un anuncio para guardarlo aquí.');
+    }
+
+    async function cargar() {
+      try {
+        datos = await api('/api/propiedades');
+        render();
+      } catch (e) {
+        $('#lista').textContent = $('#recomendadas').textContent = e.message;
+      }
+    }
+
+    function ver(id) {
+      const p = datos.find((x) => x.id === id);
+      $('#detalle').innerHTML = `
+        <button class="boton claro" data-cerrar>Cerrar</button>
+        <img src="/api/foto/${p.id}" alt="">
+        <h2>${limpio(p.titulo)}</h2>
+        <p class="precio">${euros(p.precio)}</p>
+        <p>${p.tipo}, ${p.metros} m², ${p.habitaciones} habitaciones, ${p.banos} baños</p>
+        <p>${limpio(p.direccion)}, ${limpio(p.ciudad)}</p>
+        <p class="desc">${limpio(p.descripcion)}</p>
+        <a class="boton" href="tel:${limpio(p.telefono)}">Llamar a ${limpio(p.nombre)}: ${limpio(p.telefono)}</a>
+        ${p.mia ? `<button class="boton claro" data-borrar="${p.id}">Borrar mi anuncio</button>` : ''}`;
+      $('#detalle').showModal();
+    }
+
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-like], [data-ver], [data-borrar], [data-cerrar]');
+      if (!b) return;
+      const { like, ver: id, borrar } = b.dataset;
+      try {
+        if (id) return ver(Number(id));
+        if (like) {
+          await api(`/api/propiedades/${like}/like`, { method: 'POST' });
+        } else if (borrar) {
+          if (!confirm('¿Borrar este anuncio?')) return;
+          await api(`/api/propiedades/${borrar}`, { method: 'DELETE' });
+          $('#detalle').close();
+        } else {
+          return $('#detalle').close();
+        }
+        await cargar();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    // Reduce la foto antes de subirla
+    async function comprimir(archivo) {
+      const img = await createImageBitmap(archivo);
+      const escala = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const lienzo = document.createElement('canvas');
+      lienzo.width = img.width * escala;
+      lienzo.height = img.height * escala;
+      lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
+      return lienzo.toDataURL('image/jpeg', 0.8);
+    }
+
+    $('#formulario').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      $('#publicar').disabled = true;
+      $('#aviso').textContent = 'Publicando...';
+      try {
+        const anuncio = Object.fromEntries(new FormData(form));
+        anuncio.foto = await comprimir($('#foto').files[0]);
+        await api('/api/propiedades', { method: 'POST', body: JSON.stringify(anuncio) });
+        form.reset();
+        $('#aviso').textContent = '';
+        await cargar();
+        location.hash = 'venta';
+      } catch (error) {
+        $('#aviso').textContent = error.message;
+      }
+      $('#publicar').disabled = false;
+    });
+
+    const menu = (abierto) => {
+      $('#menu').classList.toggle('abierto', abierto);
+      $('#velo').hidden = !abierto;
+    };
+    $('#abrir').onclick = () => menu(true);
+    $('#velo').onclick = () => menu(false);
+    $('#menu').onclick = () => menu(false);
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && menu(false));
+
+    function navegar() {
+      const actual = location.hash.slice(1) || 'home';
+      document.querySelectorAll('main section').forEach((s) => (s.hidden = s.id !== actual));
+      document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('activo', a.hash === '#' + actual));
+      scrollTo(0, 0);
+    }
+    addEventListener('hashchange', navegar);
+
+    for (const t of tipos) $('[name=tipo]').add(new Option(t));
+    $('#categorias').innerHTML = ['Todo', ...tipos]
+      .map((t) => `<button class="${t === 'Todo' ? 'activo' : ''}">${t}</button>`)
+      .join('');
+    $('#categorias').onclick = (e) => {
+      if (e.target.tagName !== 'BUTTON') return;
+      categoria = e.target.textContent;
+      for (const b of $('#categorias').children) b.classList.toggle('activo', b === e.target);
+      render();
+    };
+    ['#buscar', '#maximo', '#minimo', '#orden'].forEach((s) => $(s).addEventListener('input', render));
+
+    navegar();
+    cargar();
+  </script>
+</body>
+</html>

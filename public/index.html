@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Eurogestión Revaloriza</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -16,10 +15,8 @@
     :root {
       --negro: #121212;
       --dorado: #c8a05a;
-      --blanco: #ffffff;
       --fondo: #f9f8f5;
       --linea: #e6e1d8;
-      --texto: #252525;
     }
 
     * {
@@ -30,7 +27,7 @@
 
     body {
       font: 400 16px/1.6 Jost, sans-serif;
-      color: var(--texto);
+      color: #252525;
       background: var(--fondo);
     }
 
@@ -86,20 +83,14 @@
       margin: auto;
       padding-right: 40px;
       text-decoration: none;
-      text-align: center;
       color: var(--dorado);
+      text-align: center;
     }
 
     .marca img {
       display: block;
       width: min(250px, 65vw);
       height: auto;
-    }
-
-    .marca-texto {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      line-height: 1.1;
     }
 
     nav {
@@ -148,20 +139,94 @@
     .portada {
       background: white;
       text-align: center;
-      padding: 45px 16px;
+      padding: 5px 5px 30px;
       border: 1px solid var(--linea);
     }
 
     .portada p {
-      margin: 18px 0 26px;
+      margin: 18px 12px 26px;
     }
 
-    .submarca {
-      color: #947035;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: .75rem;
-      margin-top: 12px;
+    .banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 1;
+      overflow: hidden;
+      background: #171717;
+    }
+
+    .banner-foto {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-sombra {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        transparent 35%,
+        rgba(0, 0, 0, .85)
+      );
+    }
+
+    .banner-texto {
+      position: absolute;
+      bottom: 8%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .cinta {
+      display: flex;
+      width: max-content;
+      min-width: 200%;
+      animation: moverTexto 24s linear infinite;
+    }
+
+    .cinta span {
+      flex: 1 0 auto;
+      padding: 0 30px;
+      white-space: nowrap;
+      color: #ffe2a0;
+      letter-spacing: 3px;
+      font-size: clamp(13px, 2.5vw, 22px);
+      text-align: center;
+    }
+
+    .banner-pausa {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #0008;
+      color: white;
+      padding: 4px 10px;
+      border: 0;
+      border-radius: 4px;
+    }
+
+    @keyframes moverTexto {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cinta {
+        animation: none;
+        min-width: 100%;
+        width: 100%;
+      }
+
+      .cinta span {
+        white-space: normal;
+      }
+
+      .cinta span + span,
+      .banner-pausa {
+        display: none;
+      }
     }
 
     .boton {
@@ -195,23 +260,21 @@
       border-radius: 6px;
     }
 
-    input:focus, textarea:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: 2px solid var(--dorado);
-      outline-offset: 1px;
     }
 
     .filtros {
       display: grid;
       gap: 10px;
-      grid-template-columns:
-        repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     }
 
     .categorias {
       display: flex;
-      overflow-x: auto;
       gap: 8px;
       padding: 16px 0;
+      overflow-x: auto;
     }
 
     .categorias button {
@@ -229,17 +292,16 @@
 
     .rejilla {
       display: grid;
-      grid-template-columns:
-        repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
     }
 
     .ficha {
+      position: relative;
+      overflow: hidden;
+      background: white;
       border: 1px solid var(--linea);
       border-radius: 10px;
-      background: white;
-      overflow: hidden;
-      position: relative;
       box-shadow: 0 6px 20px #0000000a;
     }
 
@@ -281,16 +343,16 @@
 
     .vacio {
       padding: 30px;
-      border: 1px dashed var(--linea);
       text-align: center;
+      border: 1px dashed var(--linea);
     }
 
     form {
       display: grid;
       gap: 14px;
       max-width: 760px;
-      background: white;
       padding: 18px;
+      background: white;
       border: 1px solid var(--linea);
       border-radius: 10px;
     }
@@ -301,12 +363,12 @@
     }
 
     .bloque-form {
+      display: grid;
+      gap: 12px;
       padding: 16px;
       background: var(--fondo);
       border: 1px solid var(--linea);
       border-radius: 8px;
-      display: grid;
-      gap: 12px;
     }
 
     .miniaturas {
@@ -318,15 +380,15 @@
     .miniaturas img {
       width: 84px;
       height: 65px;
-      border-radius: 5px;
       object-fit: cover;
+      border-radius: 5px;
     }
 
     .miniaturas button {
-      padding: 2px;
-      background: white;
       border: 1px solid var(--linea);
+      background: white;
       border-radius: 6px;
+      padding: 2px;
     }
 
     .miniaturas button[aria-pressed="true"] {
@@ -370,20 +432,20 @@
     }
 
     .escena {
+      display: grid;
+      gap: 8px;
       background: white;
       padding: 12px;
       border: 1px solid var(--linea);
       border-radius: 6px;
-      display: grid;
-      gap: 8px;
       margin: 10px 0;
     }
 
     .quitar {
       border: none;
       background: none;
-      text-decoration: underline;
       text-align: left;
+      text-decoration: underline;
       color: #a53d3d;
     }
 
@@ -395,13 +457,9 @@
       font-size: .9rem;
     }
 
-    .paso.ok {
-      color: #35784d;
-    }
+    .paso.ok { color: #35784d; }
 
-    .paso.pendiente {
-      color: #916b25;
-    }
+    .paso.pendiente { color: #916b25; }
 
     dialog {
       margin: auto;
@@ -488,10 +546,6 @@
       form {
         padding: 12px;
       }
-
-      .portada {
-        padding: 35px 10px;
-      }
     }
   </style>
 </head>
@@ -499,22 +553,13 @@
 <body>
 
   <header>
-    <button
-      class="icono"
-      id="abrir"
+    <button class="icono" id="abrir"
       aria-label="Abrir menú"
-      aria-expanded="false">
-      ☰
-    </button>
+      aria-expanded="false">☰</button>
 
     <a class="marca" href="#home">
-      <img
-        src="/IMG_6715.jpeg"
-        alt="Eurogestión Revaloriza"
-        onerror="this.hidden=true; document.getElementById('marca-texto').hidden=false">
-      <span class="marca-texto" id="marca-texto" hidden>
-        EUROGESTIÓN<br>REVALORIZA
-      </span>
+      <img src="/IMG_6715.jpeg"
+        alt="Eurogestión Revaloriza">
     </a>
   </header>
 
@@ -534,13 +579,38 @@
     <section id="home">
       <div class="portada">
 
-        <div class="submarca">
-          Inmobiliaria · Reformas · Inversiones
+        <div class="banner">
+
+          <img class="banner-foto"
+            id="banner-foto"
+            src="/banner.jpg"
+            alt="Imagen ilustrativa de una vivienda mediterránea">
+
+          <div class="banner-sombra"></div>
+
+          <div class="banner-texto">
+            <div class="cinta" id="cinta">
+              <span>
+                INMOBILIARIA · REFORMAS · INVERSIONES
+              </span>
+
+              <span aria-hidden="true">
+                INMOBILIARIA · REFORMAS · INVERSIONES
+              </span>
+            </div>
+          </div>
+
+          <button type="button"
+            class="banner-pausa"
+            id="pausa"
+            aria-label="Pausar animación">
+            Ⅱ
+          </button>
+
         </div>
 
         <p>
-          Encuentra tu próxima propiedad
-          o publica la tuya.
+          Encuentra tu próxima propiedad o publica la tuya.
         </p>
 
         <a class="boton" href="#venta">
@@ -550,6 +620,7 @@
         <a class="boton claro" href="#vender">
           Publicar propiedad
         </a>
+
       </div>
 
       <h2>Recomendadas para ti</h2>
@@ -560,21 +631,13 @@
       <h2>Propiedades en venta</h2>
 
       <div class="filtros">
-        <input
-          id="buscar"
-          type="search"
+        <input id="buscar" type="search"
           placeholder="Ciudad o zona">
 
-        <input
-          id="maximo"
-          type="number"
-          min="0"
+        <input id="maximo" type="number" min="0"
           placeholder="Precio máximo (€)">
 
-        <input
-          id="minimo"
-          type="number"
-          min="0"
+        <input id="minimo" type="number" min="0"
           placeholder="Metros mínimos">
 
         <select id="orden">
@@ -612,47 +675,28 @@
         </label>
 
         <label>Precio (€)
-          <input
-            name="precio"
-            type="number"
-            min="1"
-            max="999999999"
-            required>
+          <input name="precio" type="number"
+            min="1" max="999999999" required>
         </label>
 
         <label>Metros cuadrados
-          <input
-            name="metros"
-            type="number"
-            min="1"
-            max="999999"
-            required>
+          <input name="metros" type="number"
+            min="1" max="999999" required>
         </label>
 
         <label>Habitaciones
-          <input
-            name="habitaciones"
-            type="number"
-            min="0"
-            max="99"
-            required>
+          <input name="habitaciones" type="number"
+            min="0" max="99" required>
         </label>
 
         <label>Baños
-          <input
-            name="banos"
-            type="number"
-            min="0"
-            max="99"
-            required>
+          <input name="banos" type="number"
+            min="0" max="99" required>
         </label>
 
         <label>Descripción
-          <textarea
-            name="descripcion"
-            maxlength="1500"
-            rows="5"
-            required></textarea>
+          <textarea name="descripcion"
+            maxlength="1500" rows="5" required></textarea>
         </label>
 
         <label>Nombre del anunciante
@@ -660,16 +704,12 @@
         </label>
 
         <label>Teléfono
-          <input
-            name="telefono"
-            type="tel"
-            pattern="[+0-9 ]{9,20}"
-            required>
+          <input name="telefono" type="tel"
+            pattern="[+0-9 ]{9,20}" required>
         </label>
 
         <p class="nota">
-          Tu nombre y teléfono aparecerán públicamente
-          en el anuncio.
+          Tu nombre y teléfono aparecerán públicamente en el anuncio.
         </p>
 
         <div class="bloque-form">
@@ -680,33 +720,22 @@
             La primera será la portada.
           </p>
 
-          <input
-            id="foto"
-            type="file"
-            accept="image/*"
-            multiple
-            required>
+          <input id="foto" type="file"
+            accept="image/*" multiple required>
 
           <div class="miniaturas" id="previas"></div>
 
-          <button
-            type="button"
-            class="boton dorado"
-            id="analizar">
+          <button type="button" class="boton dorado" id="analizar">
             Analizar fotografías con IA
           </button>
 
           <p class="nota">
-            La IA analiza las estancias y puede sugerir
-            fotografías adicionales. La primera descarga
-            del modelo puede tardar varios minutos.
+            La IA puede sugerir fotografías adicionales.
+            La primera descarga del modelo puede tardar varios minutos.
           </p>
 
-          <div
-            id="informe"
-            class="resultado"
-            role="status"
-            hidden></div>
+          <div id="informe" class="resultado"
+            role="status" hidden></div>
         </div>
 
         <div class="bloque-form">
@@ -715,8 +744,7 @@
           <span class="etiqueta">Opcional</span>
 
           <p>
-            Permite a los interesados mirar alrededor
-            y recorrer las diferentes estancias.
+            Permite mirar alrededor y recorrer las diferentes estancias.
           </p>
 
           <label class="interruptor">
@@ -735,22 +763,18 @@
             <div id="pasos-visita"></div>
             <div id="escenas"></div>
 
-            <button
-              type="button"
-              class="boton claro"
+            <button type="button" class="boton claro"
               id="anadir-escena">
               + Añadir estancia
             </button>
 
             <label class="interruptor">
-              <input
-                id="confirmar-360"
-                type="checkbox">
-              Confirmo que las panorámicas son reales
-              y corresponden a esta propiedad.
+              <input id="confirmar-360" type="checkbox">
+              Confirmo que las panorámicas corresponden
+              a esta propiedad.
             </label>
 
-            <p id="aviso-visita" class="nota"></p>
+            <p class="nota" id="aviso-visita"></p>
           </div>
         </div>
 
@@ -769,11 +793,9 @@
 
     <section id="info">
       <h2>Sobre Eurogestión Revaloriza</h2>
-
       <p>
-        Un espacio para descubrir nuevas oportunidades
-        inmobiliarias, encontrar propiedades y contactar
-        directamente con sus anunciantes.
+        Un espacio para descubrir nuevas oportunidades inmobiliarias,
+        encontrar propiedades y contactar directamente con sus anunciantes.
       </p>
     </section>
 
@@ -785,9 +807,7 @@
         Dirección de oficina pendiente de confirmar.
       </p>
 
-      <iframe
-        title="Mapa de Ibi"
-        loading="lazy"
+      <iframe title="Mapa de Ibi" loading="lazy"
         src="https://www.google.com/maps?q=Ibi,Alicante&output=embed">
       </iframe>
     </section>
@@ -810,9 +830,7 @@
       'Local', 'Terreno', 'Garaje'
     ];
 
-    const viviendas = [
-      'Piso', 'Casa', 'Chalet', 'Ático'
-    ];
+    const viviendas = ['Piso', 'Casa', 'Chalet', 'Ático'];
 
     const zonas = [
       'Salón', 'Cocina', 'Dormitorio',
@@ -836,6 +854,37 @@
 
       localStorage.setItem('melon-uid', uid);
     }
+
+    // Banner animado
+
+    let pausado = false;
+
+    $('#pausa').onclick = () => {
+      pausado = !pausado;
+
+      $('#cinta').style.animationPlayState =
+        pausado ? 'paused' : 'running';
+
+      $('#pausa').textContent = pausado ? '▶' : 'Ⅱ';
+
+      $('#pausa').setAttribute(
+        'aria-label',
+        pausado ? 'Reanudar animación' : 'Pausar animación'
+      );
+    };
+
+    let alternativaBanner = 0;
+
+    $('#banner-foto').onerror = () => {
+      const alternativas = ['/banner.jpeg', '/banner.png'];
+
+      if (alternativaBanner < alternativas.length) {
+        $('#banner-foto').src =
+          alternativas[alternativaBanner++];
+      } else {
+        $('#banner-foto').hidden = true;
+      }
+    };
 
     const limpio = t =>
       String(t ?? '').replace(
@@ -869,12 +918,9 @@
     function ficha(p) {
       return `
         <article class="ficha">
-
-          <img
-            src="/api/foto/${p.id}"
+          <img src="/api/foto/${p.id}"
             alt="${limpio(p.titulo)}"
-            data-ver="${p.id}"
-            loading="lazy">
+            data-ver="${p.id}" loading="lazy">
 
           <button
             class="corazon ${p.liked ? 'si' : ''}"
@@ -886,7 +932,6 @@
 
           <div class="contenido-ficha">
             <p class="precio">${euros(p.precio)}</p>
-
             <h3>${limpio(p.titulo)}</h3>
 
             <p>
@@ -898,9 +943,7 @@
               ? '<span class="etiqueta">Visita 360°</span><br>'
               : ''}
 
-            <button
-              class="boton claro"
-              data-ver="${p.id}">
+            <button class="boton claro" data-ver="${p.id}">
               Ver anuncio
             </button>
           </div>
@@ -919,8 +962,7 @@
 
       const puntos = p =>
         gustos.reduce((s, g) =>
-          s +
-          (g.tipo === p.tipo ? 2 : 0) +
+          s + (g.tipo === p.tipo ? 2 : 0) +
           (
             (g.ciudad || '').toLowerCase() ===
             (p.ciudad || '').toLowerCase()
@@ -944,8 +986,7 @@
         p.precio <= max &&
         p.metros >= min &&
         `${p.titulo} ${p.ciudad} ${p.direccion} ${p.descripcion}`
-          .toLowerCase()
-          .includes(q)
+          .toLowerCase().includes(q)
       );
 
       if ($('#orden').value === 'barato') {
@@ -956,23 +997,14 @@
         lista.sort((a, b) => b.likes - a.likes);
       }
 
-      pintar(
-        '#lista',
-        lista,
-        'No hay propiedades con esos filtros.'
-      );
+      pintar('#lista', lista,
+        'No hay propiedades con esos filtros.');
 
-      pintar(
-        '#recomendadas',
-        recomendar(),
-        'Todavía no hay recomendaciones.'
-      );
+      pintar('#recomendadas', recomendar(),
+        'Todavía no hay recomendaciones.');
 
-      pintar(
-        '#guardadas',
-        datos.filter(p => p.liked),
-        'Guarda propiedades pulsando el corazón.'
-      );
+      pintar('#guardadas', datos.filter(p => p.liked),
+        'Guarda propiedades pulsando el corazón.');
     }
 
     async function cargar() {
@@ -995,7 +1027,6 @@
 
     function ver(id) {
       const p = datos.find(x => x.id === id);
-
       if (!p) return;
 
       destruirVisor();
@@ -1003,101 +1034,70 @@
       const total = 1 + Number(p.extras || 0);
 
       $('#detalle').innerHTML = `
-        <button class="boton claro" data-cerrar>
-          Cerrar
-        </button>
+        <button class="boton claro" data-cerrar>Cerrar</button>
 
-        <img
-          class="foto-grande"
-          id="foto-grande"
+        <img class="foto-grande" id="foto-grande"
           src="/api/foto/${p.id}"
           alt="${limpio(p.titulo)}">
 
         <div class="miniaturas">
           ${Array.from({ length: total }, (_, n) => `
-            <button
-              data-foto="${n}"
-              aria-pressed="${n === 0}">
-              <img
-                src="/api/foto/${p.id}/${n}"
-                alt="Foto ${n + 1}"
-                loading="lazy">
+            <button data-foto="${n}" aria-pressed="${n === 0}">
+              <img src="/api/foto/${p.id}/${n}"
+                alt="Foto ${n + 1}" loading="lazy">
             </button>
           `).join('')}
         </div>
 
         <h2>${limpio(p.titulo)}</h2>
-
         <p class="precio">${euros(p.precio)}</p>
 
         <p>
           ${limpio(p.tipo)} · ${p.metros} m² ·
-          ${p.habitaciones} habitaciones ·
-          ${p.banos} baños
+          ${p.habitaciones} habitaciones · ${p.banos} baños
         </p>
 
-        <p>
-          ${limpio(p.direccion)},
-          ${limpio(p.ciudad)}
-        </p>
-
-        <p class="descripcion">
-          ${limpio(p.descripcion)}
-        </p>
+        <p>${limpio(p.direccion)}, ${limpio(p.ciudad)}</p>
+        <p class="descripcion">${limpio(p.descripcion)}</p>
 
         <div class="acciones">
-
-          <a
-            class="boton"
-            href="tel:${limpio(p.telefono)}">
+          <a class="boton" href="tel:${limpio(p.telefono)}">
             Llamar a ${limpio(p.nombre)}
           </a>
 
           ${p.escenas?.length ? `
-            <button
-              class="boton dorado"
-              id="abrir-visita">
+            <button class="boton dorado" id="abrir-visita">
               Visita virtual 360°
             </button>
           ` : ''}
 
           ${p.mia ? `
-            <button
-              class="boton claro"
-              data-borrar="${p.id}">
+            <button class="boton claro" data-borrar="${p.id}">
               Borrar mi anuncio
             </button>
           ` : ''}
-
         </div>
 
         ${p.escenas?.length ? `
           <div id="visita-panel" hidden>
-
             <h3>Explora la propiedad</h3>
 
             <select id="elegir-escena">
               ${p.escenas.map((s, i) => `
-                <option value="${i}">
-                  ${limpio(s)}
-                </option>
+                <option value="${i}">${limpio(s)}</option>
               `).join('')}
             </select>
 
-            <div id="visor360" class="visor"></div>
+            <div class="visor" id="visor360"></div>
 
             <div class="acciones">
-              <button
-                class="boton claro"
-                id="anterior">
+              <button class="boton claro" id="anterior">
                 ← Anterior
               </button>
 
               <span id="contador"></span>
 
-              <button
-                class="boton claro"
-                id="siguiente">
+              <button class="boton claro" id="siguiente">
                 Siguiente →
               </button>
             </div>
@@ -1118,8 +1118,7 @@
             $('#foto-grande').src =
               `/api/foto/${p.id}/${b.dataset.foto}`;
 
-            $('#detalle')
-              .querySelectorAll('[data-foto]')
+            $('#detalle').querySelectorAll('[data-foto]')
               .forEach(x => x.setAttribute(
                 'aria-pressed', String(x === b)
               ));
@@ -1137,8 +1136,7 @@
           `${n + 1} / ${p.escenas.length}`;
 
         $('#anterior').disabled = n === 0;
-        $('#siguiente').disabled =
-          n === p.escenas.length - 1;
+        $('#siguiente').disabled = n === p.escenas.length - 1;
 
         const panorama = `/api/visita/${p.id}/${n}`;
 
@@ -1155,9 +1153,7 @@
         };
 
         try {
-          if (!window.pannellum) {
-            return alternativa();
-          }
+          if (!window.pannellum) return alternativa();
 
           visor360 = pannellum.viewer('visor360', {
             type: 'equirectangular',
@@ -1176,9 +1172,7 @@
       $('#abrir-visita').onclick = () => {
         $('#visita-panel').hidden = false;
 
-        mostrarEscena(
-          Number($('#elegir-escena').value)
-        );
+        mostrarEscena(Number($('#elegir-escena').value));
 
         $('#visita-panel').scrollIntoView({
           behavior: 'smooth'
@@ -1189,20 +1183,13 @@
         mostrarEscena(Number(e.target.value));
 
       $('#anterior').onclick = () =>
-        mostrarEscena(
-          Number($('#elegir-escena').value) - 1
-        );
+        mostrarEscena(Number($('#elegir-escena').value) - 1);
 
       $('#siguiente').onclick = () =>
-        mostrarEscena(
-          Number($('#elegir-escena').value) + 1
-        );
+        mostrarEscena(Number($('#elegir-escena').value) + 1);
     }
 
-    $('#detalle').addEventListener(
-      'close',
-      destruirVisor
-    );
+    $('#detalle').addEventListener('close', destruirVisor);
 
     document.addEventListener('click', async e => {
       const b = e.target.closest(
@@ -1223,21 +1210,17 @@
         if (b.dataset.like) {
           b.disabled = true;
 
-          await api(
-            `/api/propiedades/${b.dataset.like}/like`,
-            { method: 'POST' }
-          );
+          await api(`/api/propiedades/${b.dataset.like}/like`, {
+            method: 'POST'
+          });
         }
 
         if (b.dataset.borrar) {
-          if (!confirm('¿Borrar esta propiedad?')) {
-            return;
-          }
+          if (!confirm('¿Borrar esta propiedad?')) return;
 
-          await api(
-            `/api/propiedades/${b.dataset.borrar}`,
-            { method: 'DELETE' }
-          );
+          await api(`/api/propiedades/${b.dataset.borrar}`, {
+            method: 'DELETE'
+          });
 
           $('#detalle').close();
         }
@@ -1252,9 +1235,7 @@
     });
 
     async function abrirImagen(archivo) {
-      if (!archivo) {
-        throw new Error('Selecciona una imagen.');
-      }
+      if (!archivo) throw new Error('Selecciona una imagen.');
 
       if (archivo.size > 25 * 1024 * 1024) {
         throw new Error('La imagen supera 25 MB.');
@@ -1274,9 +1255,7 @@
         await img.decode();
         return img;
       } catch {
-        throw new Error(
-          'No se pudo leer la imagen. Prueba JPG o PNG.'
-        );
+        throw new Error('No se pudo leer la imagen. Prueba JPG o PNG.');
       } finally {
         URL.revokeObjectURL(url);
       }
@@ -1286,53 +1265,35 @@
       const img = await abrirImagen(archivo);
 
       try {
-        if (
-          panorama &&
-          (
-            Math.abs(img.width / img.height - 2) > 0.035 ||
-            img.width < 1600 ||
-            img.height < 800
-          )
-        ) {
+        if (panorama && (
+          Math.abs(img.width / img.height - 2) > 0.035 ||
+          img.width < 1600 || img.height < 800
+        )) {
           throw new Error(
             'La panorámica debe ser 2:1 y tener al menos 1600 × 800 píxeles.'
           );
         }
 
         const canvas = document.createElement('canvas');
-
         const max = panorama ? 2400 : 1200;
         const limite = panorama ? 780000 : 350000;
 
         let escala = Math.min(
-          1,
-          max / Math.max(img.width, img.height)
+          1, max / Math.max(img.width, img.height)
         );
 
         for (let i = 0; i < 4; i++) {
-          canvas.width = Math.max(
-            1, Math.round(img.width * escala)
-          );
-
-          canvas.height = Math.max(
-            1, Math.round(img.height * escala)
-          );
+          canvas.width = Math.max(1, Math.round(img.width * escala));
+          canvas.height = Math.max(1, Math.round(img.height * escala));
 
           const ctx = canvas.getContext('2d');
 
           ctx.fillStyle = '#fff';
-          ctx.fillRect(
-            0, 0, canvas.width, canvas.height
-          );
-
-          ctx.drawImage(
-            img, 0, 0, canvas.width, canvas.height
-          );
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
           for (const calidad of [0.83, 0.70, 0.57, 0.43]) {
-            const jpeg = canvas.toDataURL(
-              'image/jpeg', calidad
-            );
+            const jpeg = canvas.toDataURL('image/jpeg', calidad);
 
             if (jpeg.length <= limite) {
               if (panorama && canvas.width < 1600) {
@@ -1363,22 +1324,17 @@
 
     $('#foto').onchange = () => {
       limpiarPrevias();
-
       $('#aviso').textContent = '';
       $('#informe').hidden = true;
 
       if ($('#foto').files.length > 12) {
         $('#foto').value = '';
-
-        $('#aviso').textContent =
-          'Puedes seleccionar un máximo de 12 fotos.';
-
+        $('#aviso').textContent = 'Selecciona un máximo de 12 fotos.';
         return;
       }
 
       Array.from($('#foto').files).forEach(file => {
         const url = URL.createObjectURL(file);
-
         previas.push(url);
 
         const img = new Image();
@@ -1398,46 +1354,37 @@
         'Salón': 1,
         'Cocina': 1,
         'Entrada o pasillo': 1,
-        'Dormitorio':
-          Number($('[name=habitaciones]').value) || 0,
-        'Baño':
-          Number($('[name=banos]').value) || 0
+        'Dormitorio': Number($('[name=habitaciones]').value) || 0,
+        'Baño': Number($('[name=banos]').value) || 0
       };
     }
 
     function filasVisita() {
-      return Array.from(
-        $('#escenas').querySelectorAll('.escena')
-      );
+      return Array.from($('#escenas').querySelectorAll('.escena'));
     }
 
     function estadoVisita() {
       const filas = filasVisita();
 
       const cubiertas = filas
-        .filter(f =>
-          f.querySelector('input[type=file]').files.length
-        )
+        .filter(f => f.querySelector('input[type=file]').files.length)
         .map(f => f.querySelector('select').value);
 
       const req = Object.entries(requisitos())
         .filter(([, total]) => total > 0);
 
-      $('#pasos-visita').innerHTML =
-        req.map(([zona, total]) => {
-          const hechas = Math.min(
-            total,
-            cubiertas.filter(z => z === zona).length
-          );
+      $('#pasos-visita').innerHTML = req.map(([zona, total]) => {
+        const hechas = Math.min(
+          total, cubiertas.filter(z => z === zona).length
+        );
 
-          return `
-            <div class="paso ${hechas >= total
-              ? 'ok' : 'pendiente'}">
-              <span>${zona}</span>
-              <span>${hechas} de ${total}</span>
-            </div>
-          `;
-        }).join('');
+        return `
+          <div class="paso ${hechas >= total ? 'ok' : 'pendiente'}">
+            <span>${zona}</span>
+            <span>${hechas} de ${total}</span>
+          </div>
+        `;
+      }).join('');
 
       const faltan = req
         .filter(([zona, total]) =>
@@ -1470,9 +1417,7 @@
         </label>
 
         <label>Nombre de la estancia
-          <input
-            type="text"
-            maxlength="60"
+          <input type="text" maxlength="60"
             placeholder="Ej. Dormitorio principal">
         </label>
 
@@ -1483,9 +1428,7 @@
         <div class="miniaturas"></div>
         <p class="nota"></p>
 
-        <button type="button" class="quitar">
-          Quitar estancia
-        </button>
+        <button type="button" class="quitar">Quitar estancia</button>
       `;
 
       fila.querySelector('select').value = zona;
@@ -1511,7 +1454,6 @@
           img.alt = 'Panorámica seleccionada';
 
           fila.querySelector('.miniaturas').append(img);
-
           nota.textContent = 'Formato compatible con 360°.';
 
         } catch (error) {
@@ -1564,18 +1506,17 @@
     $('#anadir-escena').onclick = () => anadirEscena();
 
     ['tipo', 'habitaciones', 'banos'].forEach(nombre => {
-      $(`[name=${nombre}]`)
-        .addEventListener('change', estadoVisita);
+      $(`[name=${nombre}]`).addEventListener('change', estadoVisita);
     });
+
+    // Análisis de fotografías con inteligencia artificial
 
     async function calidadFoto(archivo) {
       const img = await abrirImagen(archivo);
 
       try {
         const canvas = document.createElement('canvas');
-
-        canvas.width = 96;
-        canvas.height = 96;
+        canvas.width = canvas.height = 96;
 
         const ctx = canvas.getContext('2d', {
           willReadFrequently: true
@@ -1583,10 +1524,7 @@
 
         ctx.drawImage(img, 0, 0, 96, 96);
 
-        const pixels = ctx.getImageData(
-          0, 0, 96, 96
-        ).data;
-
+        const pixels = ctx.getImageData(0, 0, 96, 96).data;
         const grises = [];
 
         for (let i = 0; i < pixels.length; i += 4) {
@@ -1597,9 +1535,8 @@
           );
         }
 
-        const media = grises.reduce(
-          (a, b) => a + b, 0
-        ) / grises.length;
+        const media = grises.reduce((a, b) => a + b, 0)
+          / grises.length;
 
         let bordes = 0;
 
@@ -1611,20 +1548,15 @@
 
         const avisos = [];
 
-        if (media < 45) {
-          avisos.push('posible falta de iluminación');
-        }
-
-        if (media > 225) {
-          avisos.push('posible exceso de iluminación');
-        }
+        if (media < 45) avisos.push('Posible falta de luz');
+        if (media > 225) avisos.push('Posible exceso de luz');
 
         if (bordes / grises.length < 5) {
-          avisos.push('posible desenfoque');
+          avisos.push('Posible desenfoque');
         }
 
         if (img.width < 640 || img.height < 480) {
-          avisos.push('resolución baja');
+          avisos.push('Resolución baja');
         }
 
         return avisos;
@@ -1675,23 +1607,18 @@
         : [];
 
       const archivos = [...fotos, ...panoramas];
-
       const informe = $('#informe');
 
       informe.hidden = false;
 
       if (!archivos.length) {
-        informe.textContent =
-          'Selecciona fotografías primero.';
+        informe.textContent = 'Selecciona fotografías primero.';
         return;
       }
 
       if (!confirm(
-        'La primera descarga de IA puede ocupar cientos de MB. Usa Wi-Fi. ¿Continuar?'
-      )) {
-        informe.textContent = 'Análisis cancelado.';
-        return;
-      }
+        'El modelo de IA puede ocupar cientos de MB. Usa Wi-Fi. ¿Continuar?'
+      )) return;
 
       $('#analizar').disabled = true;
       $('#publicar').disabled = true;
@@ -1701,8 +1628,7 @@
       const detectadas = new Set();
 
       try {
-        informe.textContent =
-          'Cargando inteligencia artificial. Espera…';
+        informe.textContent = 'Cargando inteligencia artificial…';
 
         let clasificar;
 
@@ -1710,7 +1636,7 @@
           clasificar = await cargarIA();
         } catch {
           resultados.push(
-            'No se pudo cargar la IA en este dispositivo. Se realizará solo la revisión de calidad.'
+            'No se pudo cargar la IA. Solo se realizará la revisión de calidad.'
           );
         }
 
@@ -1722,15 +1648,13 @@
 
           try {
             const avisos = await calidadFoto(archivos[i]);
-
             let zona = 'Estancia sin determinar';
 
             if (clasificar) {
               const imagen = await comprimir(archivos[i]);
 
               const salida = await clasificar(
-                imagen,
-                etiquetasIA.map(x => x[1])
+                imagen, etiquetasIA.map(x => x[1])
               );
 
               const mejor = salida[0];
@@ -1783,6 +1707,8 @@
       }
     };
 
+    // Publicación de anuncios
+
     $('#formulario').onsubmit = async e => {
       e.preventDefault();
 
@@ -1790,8 +1716,7 @@
       const aviso = $('#aviso');
 
       if (!archivos.length || archivos.length > 12) {
-        aviso.textContent =
-          'Selecciona entre 1 y 12 fotografías.';
+        aviso.textContent = 'Selecciona entre 1 y 12 fotografías.';
         return;
       }
 
@@ -1801,10 +1726,7 @@
       aviso.textContent = 'Preparando fotografías…';
 
       try {
-        const anuncio = Object.fromEntries(
-          new FormData(e.target)
-        );
-
+        const anuncio = Object.fromEntries(new FormData(e.target));
         const fotos = [];
 
         for (const archivo of archivos) {
@@ -1821,21 +1743,16 @@
 
           if (faltan.length) {
             throw new Error(
-              'Faltan panorámicas de: ' + faltan.join(', ') +
-              '. También puedes publicar sin visita virtual.'
+              'Faltan panorámicas de: ' + faltan.join(', ')
             );
           }
 
           if (filas.length < 2) {
-            throw new Error(
-              'Añade al menos dos panorámicas.'
-            );
+            throw new Error('Añade al menos dos panorámicas.');
           }
 
           if (!$('#confirmar-360').checked) {
-            throw new Error(
-              'Confirma que las panorámicas son reales.'
-            );
+            throw new Error('Confirma que las panorámicas son reales.');
           }
 
           for (const [i, fila] of filas.entries()) {
@@ -1846,8 +1763,7 @@
               .value.trim() || `${zona} ${i + 1}`;
 
             const archivo = fila
-              .querySelector('input[type=file]')
-              .files[0];
+              .querySelector('input[type=file]').files[0];
 
             if (!archivo) {
               throw new Error('Falta la panorámica de ' + nombre);
@@ -1892,25 +1808,24 @@
         aviso.textContent = 'Propiedad publicada correctamente.';
 
         await cargar();
-
         location.hash = 'venta';
 
       } catch (error) {
         aviso.textContent = error.message;
-
       } finally {
         $('#publicar').disabled = false;
         $('#analizar').disabled = false;
       }
     };
 
+    // Navegación
+
     function menu(abierto) {
       $('#menu').classList.toggle('abierto', abierto);
       $('#velo').hidden = !abierto;
 
       $('#abrir').setAttribute(
-        'aria-expanded',
-        String(abierto)
+        'aria-expanded', String(abierto)
       );
     }
 
@@ -1931,16 +1846,14 @@
       ];
 
       const actual = paginas.includes(solicitado)
-        ? solicitado
-        : 'home';
+        ? solicitado : 'home';
 
       document.querySelectorAll('main > section')
         .forEach(s => s.hidden = s.id !== actual);
 
       document.querySelectorAll('nav a')
         .forEach(a => a.classList.toggle(
-          'activo',
-          a.hash === '#' + actual
+          'activo', a.hash === '#' + actual
         ));
 
       scrollTo(0, 0);
@@ -1966,8 +1879,7 @@
 
       Array.from($('#categorias').children)
         .forEach(b => b.classList.toggle(
-          'activo',
-          b === e.target
+          'activo', b === e.target
         ));
 
       render();

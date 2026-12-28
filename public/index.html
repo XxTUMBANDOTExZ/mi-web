@@ -3,356 +3,1996 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Melon Inmobiliaria</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <title>Eurogestión Revaloriza</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+
   <style>
     :root {
-      --verde: #173f30;
-      --melon: #e8a96b;
-      --linea: #dfe5e1;
-      --tinta: #1d2421;
+      --negro: #121212;
+      --dorado: #c8a05a;
+      --blanco: #ffffff;
+      --fondo: #f9f8f5;
+      --linea: #e6e1d8;
+      --texto: #252525;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font: 300 16px/1.6 Jost, sans-serif; color: var(--tinta); background: #fff; }
-    h1, h2, h3, .marca { font-family: 'Cormorant Garamond', serif; color: var(--verde); line-height: 1.15; }
-    h1 { font-size: clamp(2.6rem, 9vw, 5rem); }
-    h2 { font-size: 2.1rem; margin: 32px 0 16px; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; }
-    :focus-visible { outline: 3px solid var(--melon); outline-offset: 2px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font: 400 16px/1.6 Jost, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--negro);
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 8vw, 5rem);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 30px 0 18px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
 
     header {
-      position: sticky; top: 0; z-index: 5; background: #fff;
-      display: flex; align-items: center; gap: 14px;
-      padding: 10px 16px; border-bottom: 1px solid var(--linea);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #000;
+      display: flex;
+      align-items: center;
+      padding: 10px 18px;
+      min-height: 84px;
+      border-bottom: 1px solid var(--dorado);
     }
-    .icono { background: none; border: 0; font-size: 1.7rem; color: var(--verde); }
-    .marca { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-style: italic; text-decoration: none; }
+
+    .icono {
+      background: none;
+      border: 0;
+      color: var(--dorado);
+      font-size: 1.8rem;
+      min-width: 40px;
+    }
+
+    .marca {
+      margin: auto;
+      padding-right: 40px;
+      text-decoration: none;
+      text-align: center;
+      color: var(--dorado);
+    }
+
+    .marca img {
+      display: block;
+      width: min(230px, 62vw);
+      height: auto;
+    }
+
+    .marca-texto {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
 
     nav {
-      position: fixed; inset: 0 auto 0 0; z-index: 20; width: min(290px, 82vw);
-      background: var(--verde); padding: 24px;
-      transform: translateX(-100%); visibility: hidden; transition: .25s;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(300px, 82vw);
+      z-index: 20;
+      background: var(--negro);
+      padding: 26px;
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: .25s;
     }
-    nav.abierto { transform: none; visibility: visible; }
-    nav a { display: block; color: #fff; text-decoration: none; padding: 13px 0; border-bottom: 1px solid #ffffff25; }
-    nav a.activo { color: var(--melon); }
-    #velo { position: fixed; inset: 0; z-index: 10; background: #0007; }
 
-    main { max-width: 1100px; margin: auto; padding: 0 18px 60px; }
-    .portada { text-align: center; padding: 56px 0 24px; }
-    .portada p { margin: 12px 0 24px; }
-    .boton {
-      display: inline-block; background: var(--verde); color: #fff;
-      border: 1px solid var(--verde); border-radius: 4px;
-      padding: 11px 24px; text-decoration: none;
+    nav.abierto {
+      transform: none;
+      visibility: visible;
     }
-    .boton.claro { background: #fff; color: var(--verde); }
+
+    nav a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 15px 0;
+      border-bottom: 1px solid #ffffff20;
+    }
+
+    nav a.activo {
+      color: var(--dorado);
+    }
+
+    #velo {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #0008;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 18px 16px 60px;
+      min-height: 80vh;
+    }
+
+    .portada {
+      background: white;
+      text-align: center;
+      padding: 65px 16px;
+      border: 1px solid var(--linea);
+    }
+
+    .portada p {
+      margin: 18px 0 26px;
+    }
+
+    .submarca {
+      color: #947035;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .75rem;
+      margin-top: 12px;
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--negro);
+      color: white;
+      padding: 11px 22px;
+      border: 1px solid var(--negro);
+      border-radius: 6px;
+      text-decoration: none;
+      margin: 3px 0;
+    }
+
+    .boton.claro {
+      background: white;
+      color: var(--negro);
+      border-color: var(--dorado);
+    }
+
+    .boton.dorado {
+      background: var(--dorado);
+      color: var(--negro);
+      border-color: var(--dorado);
+    }
 
     input, select, textarea {
-      width: 100%; padding: 11px; border: 1px solid var(--linea);
-      border-radius: 4px; background: #fff;
+      width: 100%;
+      padding: 12px;
+      background: white;
+      border: 1px solid var(--linea);
+      border-radius: 6px;
     }
-    .filtros { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-    .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0; }
-    .categorias button { white-space: nowrap; padding: 6px 18px; border-radius: 30px; border: 1px solid var(--linea); background: #fff; }
-    .categorias button.activo { background: var(--verde); color: #fff; }
 
-    .rejilla { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .ficha { border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; position: relative; }
-    .ficha img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; cursor: pointer; }
-    .ficha div { padding: 14px; }
-    .ficha h3 { font-size: 1.4rem; }
-    .precio { font-weight: 500; font-size: 1.25rem; }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--dorado);
+      outline-offset: 1px;
+    }
+
+    .filtros {
+      display: grid;
+      gap: 10px;
+      grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .categorias {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 16px 0;
+    }
+
+    .categorias button {
+      white-space: nowrap;
+      border: 1px solid var(--linea);
+      border-radius: 30px;
+      padding: 7px 18px;
+      background: white;
+    }
+
+    .categorias button.activo {
+      background: var(--negro);
+      color: white;
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .ficha {
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+      background: white;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 20px #0000000a;
+    }
+
+    .ficha > img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .contenido-ficha {
+      padding: 16px;
+    }
+
+    .contenido-ficha h3 {
+      margin: 6px 0;
+    }
+
+    .precio {
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
     .corazon {
-      position: absolute; top: 10px; right: 10px; border: 0; border-radius: 30px;
-      background: #fff; padding: 5px 12px; color: var(--verde);
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: white;
+      color: #222;
+      border: none;
+      border-radius: 30px;
+      padding: 7px 13px;
     }
-    .corazon.si { color: #c0392b; }
-    .vacio { padding: 30px; text-align: center; border: 1px dashed var(--linea); }
 
-    form { display: grid; gap: 14px; max-width: 620px; }
-    dialog { margin: auto; width: min(620px, 94vw); max-height: 90vh; border: 0; border-radius: 10px; padding: 22px; }
-    dialog::backdrop { background: #000a; }
-    dialog img { width: 100%; border-radius: 6px; margin: 12px 0; }
-    .desc { white-space: pre-line; margin: 12px 0 18px; }
-    iframe { width: 100%; height: 340px; border: 0; margin-top: 18px; }
-    footer { background: var(--verde); color: #fff; text-align: center; padding: 26px; }
-    [hidden] { display: none !important; }
+    .corazon.si {
+      color: #b82035;
+    }
+
+    .vacio {
+      padding: 30px;
+      border: 1px dashed var(--linea);
+      text-align: center;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      max-width: 760px;
+      background: white;
+      padding: 18px;
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+    }
+
+    form label {
+      display: block;
+      font-weight: 500;
+    }
+
+    .bloque-form {
+      padding: 16px;
+      background: var(--fondo);
+      border: 1px solid var(--linea);
+      border-radius: 8px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .miniaturas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .miniaturas img {
+      width: 84px;
+      height: 65px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
+    .miniaturas button {
+      padding: 2px;
+      background: white;
+      border: 1px solid var(--linea);
+      border-radius: 6px;
+    }
+
+    .miniaturas button[aria-pressed="true"] {
+      border: 2px solid var(--dorado);
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: #f2e7d0;
+      color: #745222;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: .8rem;
+    }
+
+    .nota {
+      font-size: .88rem;
+      color: #6b6256;
+    }
+
+    .resultado {
+      padding: 14px;
+      border: 1px solid var(--dorado);
+      background: white;
+      border-radius: 6px;
+      white-space: pre-line;
+      font-size: .92rem;
+    }
+
+    .interruptor {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .interruptor input {
+      width: auto;
+      margin-top: 6px;
+      accent-color: var(--dorado);
+    }
+
+    .escena {
+      background: white;
+      padding: 12px;
+      border: 1px solid var(--linea);
+      border-radius: 6px;
+      display: grid;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .quitar {
+      border: none;
+      background: none;
+      text-decoration: underline;
+      text-align: left;
+      color: #a53d3d;
+    }
+
+    .paso {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--linea);
+      padding: 7px 0;
+      font-size: .9rem;
+    }
+
+    .paso.ok {
+      color: #35784d;
+    }
+
+    .paso.pendiente {
+      color: #916b25;
+    }
+
+    dialog {
+      margin: auto;
+      width: min(780px, 94vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      border: none;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    dialog::backdrop {
+      background: #000b;
+    }
+
+    .foto-grande {
+      width: 100%;
+      max-height: 50vh;
+      object-fit: contain;
+      background: var(--fondo);
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    .descripcion {
+      white-space: pre-line;
+      margin: 16px 0;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .visor {
+      width: 100%;
+      height: min(55vh, 480px);
+      min-height: 240px;
+      background: #151515;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .visor img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #visita-panel {
+      margin-top: 25px;
+    }
+
+    #visita-panel select {
+      margin: 10px 0;
+    }
+
+    iframe {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      margin-top: 18px;
+    }
+
+    footer {
+      background: var(--negro);
+      color: var(--dorado);
+      text-align: center;
+      padding: 30px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .rejilla {
+        grid-template-columns: 1fr;
+      }
+
+      form {
+        padding: 12px;
+      }
+
+      .portada {
+        padding: 45px 10px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
-    <button class="icono" id="abrir" aria-label="Abrir menú">☰</button>
-    <a href="#home" class="marca">
-      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M2 17h36a18 18 0 0 1-36 0z" fill="#173f30"/>
-        <path d="M6 17h28a14 14 0 0 1-28 0z" fill="#e8a96b"/>
-        <path d="M9 17 20 5l11 12z" fill="#173f30"/>
-        <path d="M17 17v-5h6v5z" fill="#fff"/>
-      </svg>
-      Melon Inmobiliaria
+    <button
+      class="icono"
+      id="abrir"
+      aria-label="Abrir menú"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <a class="marca" href="#home">
+      <img
+        src="/logo.jpeg"
+        alt="Eurogestión Revaloriza"
+        onerror="this.hidden=true; document.getElementById('marca-texto').hidden=false">
+      <span class="marca-texto" id="marca-texto" hidden>
+        EUROGESTIÓN<br>REVALORIZA
+      </span>
     </a>
   </header>
 
   <nav id="menu">
-    <a href="#home">Home</a>
+    <a href="#home">Inicio</a>
     <a href="#venta">Propiedades en venta</a>
     <a href="#vender">Vender propiedad</a>
     <a href="#favoritos">Favoritos</a>
-    <a href="#info">Sobre Melon</a>
+    <a href="#info">Sobre nosotros</a>
     <a href="#donde">Dónde estamos</a>
   </nav>
+
   <div id="velo" hidden></div>
 
   <main>
+
     <section id="home">
       <div class="portada">
-        <h1>Melon Inmobiliaria</h1>
-        <p>Encuentra tu próxima casa o publica la tuya.</p>
-        <a class="boton" href="#venta">Ver propiedades</a>
-        <a class="boton claro" href="#vender">Publicar la mía</a>
+        <h1>Eurogestión<br>Revaloriza</h1>
+
+        <div class="submarca">
+          Inmobiliaria · Reformas · Inversiones
+        </div>
+
+        <p>
+          Encuentra tu próxima propiedad
+          o publica la tuya.
+        </p>
+
+        <a class="boton" href="#venta">
+          Ver propiedades
+        </a>
+
+        <a class="boton claro" href="#vender">
+          Publicar propiedad
+        </a>
       </div>
+
       <h2>Recomendadas para ti</h2>
       <div class="rejilla" id="recomendadas"></div>
     </section>
 
     <section id="venta">
       <h2>Propiedades en venta</h2>
+
       <div class="filtros">
-        <input id="buscar" type="search" placeholder="Ciudad, calle o palabra" aria-label="Buscar">
-        <input id="maximo" type="number" min="0" placeholder="Precio máximo (€)" aria-label="Precio máximo">
-        <input id="minimo" type="number" min="0" placeholder="Metros mínimos" aria-label="Metros mínimos">
-        <select id="orden" aria-label="Ordenar">
+        <input
+          id="buscar"
+          type="search"
+          placeholder="Ciudad o zona">
+
+        <input
+          id="maximo"
+          type="number"
+          min="0"
+          placeholder="Precio máximo (€)">
+
+        <input
+          id="minimo"
+          type="number"
+          min="0"
+          placeholder="Metros mínimos">
+
+        <select id="orden">
           <option value="nuevo">Más recientes</option>
-          <option value="barato">Más baratas</option>
-          <option value="likes">Con más me gusta</option>
+          <option value="barato">Más económicas</option>
+          <option value="likes">Más populares</option>
         </select>
       </div>
+
       <div class="categorias" id="categorias"></div>
       <div class="rejilla" id="lista"></div>
     </section>
 
     <section id="vender">
-      <h2>Vender propiedad</h2>
-      <p>Todos los campos son obligatorios. Tu nombre y teléfono serán visibles para cualquiera.</p><br>
+      <h2>Publica tu propiedad</h2>
+
       <form id="formulario">
-        <input name="titulo" placeholder="Título del anuncio" maxlength="80" required>
-        <select name="tipo" required><option value="">Tipo de propiedad</option></select>
-        <input name="ciudad" placeholder="Ciudad" maxlength="60" required>
-        <input name="direccion" placeholder="Zona o dirección" maxlength="120" required>
-        <input name="precio" type="number" min="1" placeholder="Precio (€)" required>
-        <input name="metros" type="number" min="1" placeholder="Metros cuadrados" required>
-        <input name="habitaciones" type="number" min="0" max="99" placeholder="Habitaciones (0 si no tiene)" required>
-        <input name="banos" type="number" min="0" max="99" placeholder="Baños (0 si no tiene)" required>
-        <textarea name="descripcion" rows="5" maxlength="1500" placeholder="Descripción" required></textarea>
-        <input name="nombre" placeholder="Tu nombre" maxlength="60" required>
-        <input name="telefono" type="tel" pattern="[+0-9 ]{9,20}" placeholder="Teléfono" required>
-        <label>Foto principal <input id="foto" type="file" accept="image/*" required></label>
-        <button class="boton" id="publicar">Publicar anuncio</button>
+
+        <label>Título del anuncio
+          <input name="titulo" maxlength="80" required>
+        </label>
+
+        <label>Tipo de propiedad
+          <select name="tipo" required>
+            <option value="">Seleccionar</option>
+          </select>
+        </label>
+
+        <label>Ciudad
+          <input name="ciudad" maxlength="60" required>
+        </label>
+
+        <label>Dirección o zona
+          <input name="direccion" maxlength="120" required>
+        </label>
+
+        <label>Precio (€)
+          <input
+            name="precio"
+            type="number"
+            min="1"
+            max="999999999"
+            required>
+        </label>
+
+        <label>Metros cuadrados
+          <input
+            name="metros"
+            type="number"
+            min="1"
+            max="999999"
+            required>
+        </label>
+
+        <label>Habitaciones
+          <input
+            name="habitaciones"
+            type="number"
+            min="0"
+            max="99"
+            required>
+        </label>
+
+        <label>Baños
+          <input
+            name="banos"
+            type="number"
+            min="0"
+            max="99"
+            required>
+        </label>
+
+        <label>Descripción
+          <textarea
+            name="descripcion"
+            maxlength="1500"
+            rows="5"
+            required></textarea>
+        </label>
+
+        <label>Nombre del anunciante
+          <input name="nombre" maxlength="60" required>
+        </label>
+
+        <label>Teléfono
+          <input
+            name="telefono"
+            type="tel"
+            pattern="[+0-9 ]{9,20}"
+            required>
+        </label>
+
+        <p class="nota">
+          Tu nombre y teléfono aparecerán públicamente
+          en el anuncio.
+        </p>
+
+        <div class="bloque-form">
+          <h3>Fotografías</h3>
+
+          <p>
+            Añade entre 1 y 12 fotos reales.
+            La primera será la portada.
+          </p>
+
+          <input
+            id="foto"
+            type="file"
+            accept="image/*"
+            multiple
+            required>
+
+          <div class="miniaturas" id="previas"></div>
+
+          <button
+            type="button"
+            class="boton dorado"
+            id="analizar">
+            Analizar fotografías con IA
+          </button>
+
+          <p class="nota">
+            La IA analiza las estancias y puede sugerir
+            fotografías adicionales. La primera descarga
+            del modelo puede tardar varios minutos.
+          </p>
+
+          <div
+            id="informe"
+            class="resultado"
+            role="status"
+            hidden></div>
+        </div>
+
+        <div class="bloque-form">
+
+          <h3>Visita virtual 360°</h3>
+          <span class="etiqueta">Opcional</span>
+
+          <p>
+            Permite a los interesados mirar alrededor
+            y recorrer las diferentes estancias.
+          </p>
+
+          <label class="interruptor">
+            <input id="activar-visita" type="checkbox">
+            Añadir visita virtual
+          </label>
+
+          <div id="editor-visita" hidden>
+
+            <p class="nota">
+              Utiliza panorámicas esféricas reales de 360°
+              en formato 2:1, con una resolución mínima
+              de 1600 × 800 píxeles.
+            </p>
+
+            <div id="pasos-visita"></div>
+            <div id="escenas"></div>
+
+            <button
+              type="button"
+              class="boton claro"
+              id="anadir-escena">
+              + Añadir estancia
+            </button>
+
+            <label class="interruptor">
+              <input
+                id="confirmar-360"
+                type="checkbox">
+              Confirmo que las panorámicas son reales
+              y corresponden a esta propiedad.
+            </label>
+
+            <p id="aviso-visita" class="nota"></p>
+          </div>
+        </div>
+
+        <button class="boton" id="publicar">
+          Publicar anuncio
+        </button>
+
         <p id="aviso" role="status"></p>
       </form>
     </section>
 
     <section id="favoritos">
-      <h2>Favoritos</h2>
+      <h2>Tus favoritos</h2>
       <div class="rejilla" id="guardadas"></div>
     </section>
 
     <section id="info">
-      <h2>Sobre Melon</h2>
-      <p>Melon Inmobiliaria es un tablón donde particulares publican y encuentran propiedades. Tú pones el anuncio, los interesados te llaman directamente y cerráis el trato entre vosotros.</p><br>
-      <p>Pulsa el corazón de un anuncio para darle me gusta y guardarlo en favoritos. Cuantos más guardes, mejores serán tus recomendaciones.</p>
+      <h2>Sobre Eurogestión Revaloriza</h2>
+
+      <p>
+        Un espacio para descubrir nuevas oportunidades
+        inmobiliarias, encontrar propiedades y contactar
+        directamente con sus anunciantes.
+      </p>
     </section>
 
     <section id="donde">
       <h2>Dónde estamos</h2>
-      <p>Plaza de los Reyes Católicos, 14<br>03440 Ibi, Alicante</p>
-      <iframe title="Mapa de Ibi" loading="lazy" src="https://www.google.com/maps?q=Ibi,Alicante&output=embed"></iframe>
+
+      <p>
+        Ibi, Alicante.<br>
+        Dirección de oficina pendiente de confirmar.
+      </p>
+
+      <iframe
+        title="Mapa de Ibi"
+        loading="lazy"
+        src="https://www.google.com/maps?q=Ibi,Alicante&output=embed">
+      </iframe>
     </section>
+
   </main>
 
   <dialog id="detalle"></dialog>
-  <footer>Melon Inmobiliaria, Ibi (Alicante)</footer>
+
+  <footer>
+    Eurogestión Revaloriza<br>
+    Inmobiliaria · Reformas · Inversiones
+    <br><small>Versión de demostración</small>
+  </footer>
 
   <script>
-    const $ = (s) => document.querySelector(s);
-    const tipos = ['Piso', 'Casa', 'Chalet', 'Ático', 'Local', 'Terreno', 'Garaje'];
+    const $ = s => document.querySelector(s);
+
+    const tipos = [
+      'Piso', 'Casa', 'Chalet', 'Ático',
+      'Local', 'Terreno', 'Garaje'
+    ];
+
+    const viviendas = [
+      'Piso', 'Casa', 'Chalet', 'Ático'
+    ];
+
+    const zonas = [
+      'Salón', 'Cocina', 'Dormitorio',
+      'Baño', 'Entrada o pasillo',
+      'Exterior', 'Otra zona'
+    ];
+
     let datos = [];
     let categoria = 'Todo';
+    let visor360 = null;
+    let analizadorIA;
+    let previas = [];
 
     let uid = localStorage.getItem('melon-uid');
+
     if (!uid) {
-      uid = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, '0')).join('');
+      uid = Array.from(
+        crypto.getRandomValues(new Uint8Array(16)),
+        n => n.toString(16).padStart(2, '0')
+      ).join('');
+
       localStorage.setItem('melon-uid', uid);
     }
 
-    // Evita que un anuncio pueda inyectar código
-    const limpio = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-    const euros = (n) => n.toLocaleString('es-ES') + ' €';
+    const limpio = t =>
+      String(t ?? '').replace(
+        /[&<>"']/g,
+        c => `&#${c.charCodeAt(0)};`
+      );
+
+    const euros = n =>
+      Number(n).toLocaleString('es-ES') + ' €';
 
     async function api(url, opciones = {}) {
       const r = await fetch(url, {
         ...opciones,
-        headers: { 'Content-Type': 'application/json', 'x-usuario': uid }
+        headers: {
+          'Content-Type': 'application/json',
+          'x-usuario': uid
+        }
       });
+
       if (!r.ok) {
-        const e = await r.json().catch(() => ({}));
-        throw new Error(e.error || 'No se ha podido completar. Inténtalo de nuevo.');
+        const error = await r.json().catch(() => ({}));
+
+        throw new Error(
+          error.error || 'No se pudo completar la operación.'
+        );
       }
+
       return r.status === 204 ? null : r.json();
     }
 
-    const corazon = (p) =>
-      `<button class="corazon ${p.liked ? 'si' : ''}" data-like="${p.id}" aria-label="Me gusta" aria-pressed="${p.liked}">♥ ${p.likes}</button>`;
+    function ficha(p) {
+      return `
+        <article class="ficha">
 
-    const ficha = (p) => `
-      <article class="ficha">
-        <img src="/api/foto/${p.id}" alt="${limpio(p.titulo)}" data-ver="${p.id}" loading="lazy">
-        ${corazon(p)}
-        <div>
-          <p class="precio">${euros(p.precio)}</p>
-          <h3>${limpio(p.titulo)}</h3>
-          <p>${limpio(p.ciudad)}, ${p.metros} m², ${p.habitaciones} hab.</p>
-          <button class="boton claro" data-ver="${p.id}">Ver anuncio</button>
-        </div>
-      </article>`;
+          <img
+            src="/api/foto/${p.id}"
+            alt="${limpio(p.titulo)}"
+            data-ver="${p.id}"
+            loading="lazy">
 
-    const pintar = (donde, lista, vacio) => {
-      $(donde).innerHTML = lista.length ? lista.map(ficha).join('') : `<p class="vacio">${vacio}</p>`;
-    };
+          <button
+            class="corazon ${p.liked ? 'si' : ''}"
+            data-like="${p.id}"
+            aria-label="Guardar en favoritos"
+            aria-pressed="${!!p.liked}">
+            ♥ ${p.likes}
+          </button>
+
+          <div class="contenido-ficha">
+            <p class="precio">${euros(p.precio)}</p>
+
+            <h3>${limpio(p.titulo)}</h3>
+
+            <p>
+              ${limpio(p.ciudad)} · ${p.metros} m²
+              · ${p.habitaciones} hab.
+            </p>
+
+            ${p.escenas?.length
+              ? '<span class="etiqueta">Visita 360°</span><br>'
+              : ''}
+
+            <button
+              class="boton claro"
+              data-ver="${p.id}">
+              Ver anuncio
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function pintar(destino, lista, vacio) {
+      $(destino).innerHTML = lista.length
+        ? lista.map(ficha).join('')
+        : `<p class="vacio">${vacio}</p>`;
+    }
 
     function recomendar() {
-      const gustos = datos.filter((p) => p.liked);
-      const puntos = (p) =>
-        gustos.reduce((s, g) => s + (g.tipo === p.tipo) * 2 + (g.ciudad.toLowerCase() === p.ciudad.toLowerCase()) * 3, 0) + p.likes / 10;
-      return datos.filter((p) => !p.liked && !p.mia).sort((a, b) => puntos(b) - puntos(a)).slice(0, 6);
+      const gustos = datos.filter(p => p.liked);
+
+      const puntos = p =>
+        gustos.reduce((s, g) =>
+          s +
+          (g.tipo === p.tipo ? 2 : 0) +
+          (
+            (g.ciudad || '').toLowerCase() ===
+            (p.ciudad || '').toLowerCase()
+            ? 3 : 0
+          ), 0
+        ) + p.likes / 10;
+
+      return datos
+        .filter(p => !p.liked && !p.mia)
+        .sort((a, b) => puntos(b) - puntos(a))
+        .slice(0, 6);
     }
 
     function render() {
       const q = $('#buscar').value.toLowerCase();
       const max = Number($('#maximo').value) || Infinity;
       const min = Number($('#minimo').value) || 0;
-      const orden = $('#orden').value;
-      const lista = datos.filter((p) =>
-        (categoria === 'Todo' || p.tipo === categoria) &&
-        p.precio <= max && p.metros >= min &&
-        `${p.titulo} ${p.ciudad} ${p.direccion} ${p.descripcion}`.toLowerCase().includes(q)
-      );
-      if (orden === 'barato') lista.sort((a, b) => a.precio - b.precio);
-      if (orden === 'likes') lista.sort((a, b) => b.likes - a.likes);
 
-      pintar('#lista', lista, 'No hay anuncios con esos filtros.');
-      pintar('#recomendadas', recomendar(), 'Aún no hay recomendaciones. Vuelve cuando haya más anuncios.');
-      pintar('#guardadas', datos.filter((p) => p.liked), 'Pulsa el corazón de un anuncio para guardarlo aquí.');
+      const lista = datos.filter(p =>
+        (categoria === 'Todo' || categoria === p.tipo) &&
+        p.precio <= max &&
+        p.metros >= min &&
+        `${p.titulo} ${p.ciudad} ${p.direccion} ${p.descripcion}`
+          .toLowerCase()
+          .includes(q)
+      );
+
+      if ($('#orden').value === 'barato') {
+        lista.sort((a, b) => a.precio - b.precio);
+      }
+
+      if ($('#orden').value === 'likes') {
+        lista.sort((a, b) => b.likes - a.likes);
+      }
+
+      pintar(
+        '#lista',
+        lista,
+        'No hay propiedades con esos filtros.'
+      );
+
+      pintar(
+        '#recomendadas',
+        recomendar(),
+        'Todavía no hay recomendaciones.'
+      );
+
+      pintar(
+        '#guardadas',
+        datos.filter(p => p.liked),
+        'Guarda propiedades pulsando el corazón.'
+      );
     }
 
     async function cargar() {
       try {
         datos = await api('/api/propiedades');
         render();
-      } catch (e) {
-        $('#lista').textContent = $('#recomendadas').textContent = e.message;
+      } catch (error) {
+        $('#lista').textContent = error.message;
+        $('#recomendadas').textContent = error.message;
+        $('#guardadas').textContent = error.message;
+      }
+    }
+
+    function destruirVisor() {
+      if (visor360) {
+        visor360.destroy();
+        visor360 = null;
       }
     }
 
     function ver(id) {
-      const p = datos.find((x) => x.id === id);
+      const p = datos.find(x => x.id === id);
+
+      if (!p) return;
+
+      destruirVisor();
+
+      const total = 1 + Number(p.extras || 0);
+
       $('#detalle').innerHTML = `
-        <button class="boton claro" data-cerrar>Cerrar</button>
-        <img src="/api/foto/${p.id}" alt="">
+        <button class="boton claro" data-cerrar>
+          Cerrar
+        </button>
+
+        <img
+          class="foto-grande"
+          id="foto-grande"
+          src="/api/foto/${p.id}"
+          alt="${limpio(p.titulo)}">
+
+        <div class="miniaturas">
+          ${Array.from({ length: total }, (_, n) => `
+            <button
+              data-foto="${n}"
+              aria-pressed="${n === 0}">
+              <img
+                src="/api/foto/${p.id}/${n}"
+                alt="Foto ${n + 1}"
+                loading="lazy">
+            </button>
+          `).join('')}
+        </div>
+
         <h2>${limpio(p.titulo)}</h2>
+
         <p class="precio">${euros(p.precio)}</p>
-        <p>${p.tipo}, ${p.metros} m², ${p.habitaciones} habitaciones, ${p.banos} baños</p>
-        <p>${limpio(p.direccion)}, ${limpio(p.ciudad)}</p>
-        <p class="desc">${limpio(p.descripcion)}</p>
-        <a class="boton" href="tel:${limpio(p.telefono)}">Llamar a ${limpio(p.nombre)}: ${limpio(p.telefono)}</a>
-        ${p.mia ? `<button class="boton claro" data-borrar="${p.id}">Borrar mi anuncio</button>` : ''}`;
+
+        <p>
+          ${limpio(p.tipo)} · ${p.metros} m² ·
+          ${p.habitaciones} habitaciones ·
+          ${p.banos} baños
+        </p>
+
+        <p>
+          ${limpio(p.direccion)},
+          ${limpio(p.ciudad)}
+        </p>
+
+        <p class="descripcion">
+          ${limpio(p.descripcion)}
+        </p>
+
+        <div class="acciones">
+
+          <a
+            class="boton"
+            href="tel:${limpio(p.telefono)}">
+            Llamar a ${limpio(p.nombre)}
+          </a>
+
+          ${p.escenas?.length ? `
+            <button
+              class="boton dorado"
+              id="abrir-visita">
+              Visita virtual 360°
+            </button>
+          ` : ''}
+
+          ${p.mia ? `
+            <button
+              class="boton claro"
+              data-borrar="${p.id}">
+              Borrar mi anuncio
+            </button>
+          ` : ''}
+
+        </div>
+
+        ${p.escenas?.length ? `
+          <div id="visita-panel" hidden>
+
+            <h3>Explora la propiedad</h3>
+
+            <select id="elegir-escena">
+              ${p.escenas.map((s, i) => `
+                <option value="${i}">
+                  ${limpio(s)}
+                </option>
+              `).join('')}
+            </select>
+
+            <div id="visor360" class="visor"></div>
+
+            <div class="acciones">
+              <button
+                class="boton claro"
+                id="anterior">
+                ← Anterior
+              </button>
+
+              <span id="contador"></span>
+
+              <button
+                class="boton claro"
+                id="siguiente">
+                Siguiente →
+              </button>
+            </div>
+
+            <p class="nota">
+              Desliza para mirar alrededor.
+              Cambia de estancia para continuar.
+            </p>
+          </div>
+        ` : ''}
+      `;
+
       $('#detalle').showModal();
+
+      $('#detalle').querySelectorAll('[data-foto]')
+        .forEach(b => {
+          b.onclick = () => {
+            $('#foto-grande').src =
+              `/api/foto/${p.id}/${b.dataset.foto}`;
+
+            $('#detalle')
+              .querySelectorAll('[data-foto]')
+              .forEach(x => x.setAttribute(
+                'aria-pressed', String(x === b)
+              ));
+          };
+        });
+
+      if (!p.escenas?.length) return;
+
+      function mostrarEscena(n) {
+        destruirVisor();
+
+        $('#visor360').replaceChildren();
+        $('#elegir-escena').value = n;
+        $('#contador').textContent =
+          `${n + 1} / ${p.escenas.length}`;
+
+        $('#anterior').disabled = n === 0;
+        $('#siguiente').disabled =
+          n === p.escenas.length - 1;
+
+        const panorama = `/api/visita/${p.id}/${n}`;
+
+        const alternativa = () => {
+          destruirVisor();
+
+          if (!$('#visor360')) return;
+
+          const img = new Image();
+          img.src = panorama;
+          img.alt = 'Panorámica de la estancia';
+
+          $('#visor360').replaceChildren(img);
+        };
+
+        try {
+          if (!window.pannellum) {
+            return alternativa();
+          }
+
+          visor360 = pannellum.viewer('visor360', {
+            type: 'equirectangular',
+            panorama,
+            autoLoad: true,
+            showFullscreenCtrl: true,
+            hfov: 95
+          });
+
+          visor360.on('error', alternativa);
+        } catch {
+          alternativa();
+        }
+      }
+
+      $('#abrir-visita').onclick = () => {
+        $('#visita-panel').hidden = false;
+
+        mostrarEscena(
+          Number($('#elegir-escena').value)
+        );
+
+        $('#visita-panel').scrollIntoView({
+          behavior: 'smooth'
+        });
+      };
+
+      $('#elegir-escena').onchange = e =>
+        mostrarEscena(Number(e.target.value));
+
+      $('#anterior').onclick = () =>
+        mostrarEscena(
+          Number($('#elegir-escena').value) - 1
+        );
+
+      $('#siguiente').onclick = () =>
+        mostrarEscena(
+          Number($('#elegir-escena').value) + 1
+        );
     }
 
-    document.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-like], [data-ver], [data-borrar], [data-cerrar]');
+    $('#detalle').addEventListener(
+      'close',
+      destruirVisor
+    );
+
+    document.addEventListener('click', async e => {
+      const b = e.target.closest(
+        '[data-like], [data-ver], [data-borrar], [data-cerrar]'
+      );
+
       if (!b) return;
-      const { like, ver: id, borrar } = b.dataset;
+
       try {
-        if (id) return ver(Number(id));
-        if (like) {
-          await api(`/api/propiedades/${like}/like`, { method: 'POST' });
-        } else if (borrar) {
-          if (!confirm('¿Borrar este anuncio?')) return;
-          await api(`/api/propiedades/${borrar}`, { method: 'DELETE' });
-          $('#detalle').close();
-        } else {
+        if (b.dataset.ver) {
+          return ver(Number(b.dataset.ver));
+        }
+
+        if (b.hasAttribute('data-cerrar')) {
           return $('#detalle').close();
         }
+
+        if (b.dataset.like) {
+          b.disabled = true;
+
+          await api(
+            `/api/propiedades/${b.dataset.like}/like`,
+            { method: 'POST' }
+          );
+        }
+
+        if (b.dataset.borrar) {
+          if (!confirm('¿Borrar esta propiedad?')) {
+            return;
+          }
+
+          await api(
+            `/api/propiedades/${b.dataset.borrar}`,
+            { method: 'DELETE' }
+          );
+
+          $('#detalle').close();
+        }
+
         await cargar();
+
       } catch (error) {
         alert(error.message);
+      } finally {
+        b.disabled = false;
       }
     });
 
-    // Reduce la foto antes de subirla
-    async function comprimir(archivo) {
-      const img = await createImageBitmap(archivo);
-      const escala = Math.min(1, 1200 / Math.max(img.width, img.height));
-      const lienzo = document.createElement('canvas');
-      lienzo.width = img.width * escala;
-      lienzo.height = img.height * escala;
-      lienzo.getContext('2d').drawImage(img, 0, 0, lienzo.width, lienzo.height);
-      return lienzo.toDataURL('image/jpeg', 0.8);
+    async function abrirImagen(archivo) {
+      if (!archivo) {
+        throw new Error('Selecciona una imagen.');
+      }
+
+      if (archivo.size > 25 * 1024 * 1024) {
+        throw new Error('La imagen supera 25 MB.');
+      }
+
+      try {
+        if (window.createImageBitmap) {
+          return await createImageBitmap(archivo);
+        }
+      } catch {}
+
+      const url = URL.createObjectURL(archivo);
+
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        return img;
+      } catch {
+        throw new Error(
+          'No se pudo leer la imagen. Prueba JPG o PNG.'
+        );
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     }
 
-    $('#formulario').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      $('#publicar').disabled = true;
-      $('#aviso').textContent = 'Publicando...';
+    async function comprimir(archivo, panorama = false) {
+      const img = await abrirImagen(archivo);
+
       try {
-        const anuncio = Object.fromEntries(new FormData(form));
-        anuncio.foto = await comprimir($('#foto').files[0]);
-        await api('/api/propiedades', { method: 'POST', body: JSON.stringify(anuncio) });
-        form.reset();
-        $('#aviso').textContent = '';
-        await cargar();
-        location.hash = 'venta';
-      } catch (error) {
-        $('#aviso').textContent = error.message;
+        if (
+          panorama &&
+          (
+            Math.abs(img.width / img.height - 2) > 0.035 ||
+            img.width < 1600 ||
+            img.height < 800
+          )
+        ) {
+          throw new Error(
+            'La panorámica debe ser 2:1 y tener al menos 1600 × 800 píxeles.'
+          );
+        }
+
+        const canvas = document.createElement('canvas');
+
+        const max = panorama ? 2400 : 1200;
+        const limite = panorama ? 780000 : 350000;
+
+        let escala = Math.min(
+          1,
+          max / Math.max(img.width, img.height)
+        );
+
+        for (let i = 0; i < 4; i++) {
+          canvas.width = Math.max(
+            1, Math.round(img.width * escala)
+          );
+
+          canvas.height = Math.max(
+            1, Math.round(img.height * escala)
+          );
+
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(
+            0, 0, canvas.width, canvas.height
+          );
+
+          ctx.drawImage(
+            img, 0, 0, canvas.width, canvas.height
+          );
+
+          for (const calidad of [0.83, 0.70, 0.57, 0.43]) {
+            const jpeg = canvas.toDataURL(
+              'image/jpeg', calidad
+            );
+
+            if (jpeg.length <= limite) {
+              if (panorama && canvas.width < 1600) {
+                throw new Error(
+                  'La panorámica pierde demasiada resolución.'
+                );
+              }
+
+              return jpeg;
+            }
+          }
+
+          escala *= 0.82;
+        }
+
+        throw new Error('La imagen ocupa demasiado.');
+
+      } finally {
+        img.close?.();
       }
-      $('#publicar').disabled = false;
+    }
+
+    function limpiarPrevias() {
+      previas.forEach(url => URL.revokeObjectURL(url));
+      previas = [];
+      $('#previas').replaceChildren();
+    }
+
+    $('#foto').onchange = () => {
+      limpiarPrevias();
+
+      $('#aviso').textContent = '';
+      $('#informe').hidden = true;
+
+      if ($('#foto').files.length > 12) {
+        $('#foto').value = '';
+
+        $('#aviso').textContent =
+          'Puedes seleccionar un máximo de 12 fotos.';
+
+        return;
+      }
+
+      Array.from($('#foto').files).forEach(file => {
+        const url = URL.createObjectURL(file);
+
+        previas.push(url);
+
+        const img = new Image();
+        img.src = url;
+        img.alt = 'Fotografía seleccionada';
+
+        $('#previas').append(img);
+      });
+    };
+
+    function requisitos() {
+      if (!viviendas.includes($('[name=tipo]').value)) {
+        return {};
+      }
+
+      return {
+        'Salón': 1,
+        'Cocina': 1,
+        'Entrada o pasillo': 1,
+        'Dormitorio':
+          Number($('[name=habitaciones]').value) || 0,
+        'Baño':
+          Number($('[name=banos]').value) || 0
+      };
+    }
+
+    function filasVisita() {
+      return Array.from(
+        $('#escenas').querySelectorAll('.escena')
+      );
+    }
+
+    function estadoVisita() {
+      const filas = filasVisita();
+
+      const cubiertas = filas
+        .filter(f =>
+          f.querySelector('input[type=file]').files.length
+        )
+        .map(f => f.querySelector('select').value);
+
+      const req = Object.entries(requisitos())
+        .filter(([, total]) => total > 0);
+
+      $('#pasos-visita').innerHTML =
+        req.map(([zona, total]) => {
+          const hechas = Math.min(
+            total,
+            cubiertas.filter(z => z === zona).length
+          );
+
+          return `
+            <div class="paso ${hechas >= total
+              ? 'ok' : 'pendiente'}">
+              <span>${zona}</span>
+              <span>${hechas} de ${total}</span>
+            </div>
+          `;
+        }).join('');
+
+      const faltan = req
+        .filter(([zona, total]) =>
+          cubiertas.filter(z => z === zona).length < total
+        )
+        .map(([zona]) => zona);
+
+      $('#aviso-visita').textContent = faltan.length
+        ? 'Faltan panorámicas de: ' + faltan.join(', ')
+        : cubiertas.length < 2
+          ? 'Añade al menos dos panorámicas.'
+          : 'Comprueba que el recorrido está completo.';
+
+      $('#anadir-escena').disabled = filas.length >= 10;
+
+      return faltan;
+    }
+
+    function anadirEscena(zona = 'Otra zona', nombre = '') {
+      if (filasVisita().length >= 10) return;
+
+      const fila = document.createElement('div');
+      fila.className = 'escena';
+
+      fila.innerHTML = `
+        <label>Tipo de estancia
+          <select>
+            ${zonas.map(z => `<option>${z}</option>`).join('')}
+          </select>
+        </label>
+
+        <label>Nombre de la estancia
+          <input
+            type="text"
+            maxlength="60"
+            placeholder="Ej. Dormitorio principal">
+        </label>
+
+        <label>Panorámica 360°
+          <input type="file" accept="image/*">
+        </label>
+
+        <div class="miniaturas"></div>
+        <p class="nota"></p>
+
+        <button type="button" class="quitar">
+          Quitar estancia
+        </button>
+      `;
+
+      fila.querySelector('select').value = zona;
+      fila.querySelector('input[type=text]').value = nombre;
+
+      const input = fila.querySelector('input[type=file]');
+      const nota = fila.querySelector('.nota');
+
+      input.onchange = async () => {
+        const archivo = input.files[0];
+
+        fila.querySelector('.miniaturas').replaceChildren();
+
+        if (!archivo) return estadoVisita();
+
+        try {
+          const jpeg = await comprimir(archivo, true);
+
+          if (input.files[0] !== archivo) return;
+
+          const img = new Image();
+          img.src = jpeg;
+          img.alt = 'Panorámica seleccionada';
+
+          fila.querySelector('.miniaturas').append(img);
+
+          nota.textContent = 'Formato compatible con 360°.';
+
+        } catch (error) {
+          if (input.files[0] !== archivo) return;
+
+          input.value = '';
+          nota.textContent = error.message;
+        }
+
+        estadoVisita();
+      };
+
+      fila.querySelector('select').onchange = estadoVisita;
+
+      fila.querySelector('.quitar').onclick = () => {
+        fila.remove();
+        estadoVisita();
+      };
+
+      $('#escenas').append(fila);
+      estadoVisita();
+    }
+
+    $('#activar-visita').onchange = () => {
+      const activo = $('#activar-visita').checked;
+
+      $('#editor-visita').hidden = !activo;
+
+      if (activo && !filasVisita().length) {
+        const req = Object.entries(requisitos());
+
+        if (req.length) {
+          for (const [zona, total] of req) {
+            for (let i = 0; i < Math.min(total, 10); i++) {
+              anadirEscena(
+                zona,
+                total > 1 ? `${zona} ${i + 1}` : zona
+              );
+            }
+          }
+        } else {
+          anadirEscena('Otra zona', 'Estancia 1');
+          anadirEscena('Otra zona', 'Estancia 2');
+        }
+      }
+
+      estadoVisita();
+    };
+
+    $('#anadir-escena').onclick = () => anadirEscena();
+
+    ['tipo', 'habitaciones', 'banos'].forEach(nombre => {
+      $(`[name=${nombre}]`)
+        .addEventListener('change', estadoVisita);
     });
 
-    const menu = (abierto) => {
+    // Análisis orientativo de iluminación y nitidez.
+
+    async function calidadFoto(archivo) {
+      const img = await abrirImagen(archivo);
+
+      try {
+        const canvas = document.createElement('canvas');
+
+        canvas.width = 96;
+        canvas.height = 96;
+
+        const ctx = canvas.getContext('2d', {
+          willReadFrequently: true
+        });
+
+        ctx.drawImage(img, 0, 0, 96, 96);
+
+        const pixels = ctx.getImageData(
+          0, 0, 96, 96
+        ).data;
+
+        const grises = [];
+
+        for (let i = 0; i < pixels.length; i += 4) {
+          grises.push(
+            0.299 * pixels[i] +
+            0.587 * pixels[i + 1] +
+            0.114 * pixels[i + 2]
+          );
+        }
+
+        const media = grises.reduce(
+          (a, b) => a + b, 0
+        ) / grises.length;
+
+        let bordes = 0;
+
+        for (let i = 97; i < grises.length; i++) {
+          bordes +=
+            Math.abs(grises[i] - grises[i - 1]) +
+            Math.abs(grises[i] - grises[i - 96]);
+        }
+
+        const avisos = [];
+
+        if (media < 45) {
+          avisos.push('posible falta de iluminación');
+        }
+
+        if (media > 225) {
+          avisos.push('posible exceso de iluminación');
+        }
+
+        if (bordes / grises.length < 5) {
+          avisos.push('posible desenfoque');
+        }
+
+        if (img.width < 640 || img.height < 480) {
+          avisos.push('resolución baja');
+        }
+
+        return avisos;
+
+      } finally {
+        img.close?.();
+      }
+    }
+
+    // IA de reconocimiento de estancias.
+
+    const etiquetasIA = [
+      ['Salón', 'living room with a sofa'],
+      ['Cocina', 'kitchen with cabinets and appliances'],
+      ['Dormitorio', 'bedroom with a bed'],
+      ['Baño', 'bathroom with toilet or shower'],
+      ['Entrada o pasillo', 'interior hallway or corridor'],
+      ['Exterior', 'outdoor facade garden or terrace'],
+      ['Otra zona', 'other room or space']
+    ];
+
+    async function cargarIA() {
+      if (!analizadorIA) {
+        const { pipeline, env } = await import(
+          'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1'
+        );
+
+        env.allowLocalModels = false;
+
+        analizadorIA = await pipeline(
+          'zero-shot-image-classification',
+          'Xenova/clip-vit-base-patch32',
+          {
+            device: 'wasm',
+            dtype: 'q8'
+          }
+        );
+      }
+
+      return analizadorIA;
+    }
+
+    $('#analizar').onclick = async () => {
+      const fotos = Array.from($('#foto').files);
+
+      const panoramas = $('#activar-visita').checked
+        ? filasVisita()
+          .map(f => f.querySelector('input[type=file]').files[0])
+          .filter(Boolean)
+        : [];
+
+      const archivos = [...fotos, ...panoramas];
+
+      const informe = $('#informe');
+
+      informe.hidden = false;
+
+      if (!archivos.length) {
+        informe.textContent =
+          'Selecciona fotografías primero.';
+        return;
+      }
+
+      if (!confirm(
+        'La primera descarga de IA puede ocupar cientos de MB. Usa Wi-Fi. ¿Continuar?'
+      )) {
+        informe.textContent = 'Análisis cancelado.';
+        return;
+      }
+
+      $('#analizar').disabled = true;
+      $('#publicar').disabled = true;
+      $('#foto').disabled = true;
+
+      const resultados = [];
+      const detectadas = new Set();
+
+      try {
+        informe.textContent =
+          'Cargando inteligencia artificial. Espera…';
+
+        let clasificar;
+
+        try {
+          clasificar = await cargarIA();
+        } catch {
+          resultados.push(
+            'No se pudo cargar la IA en este dispositivo. Se realizará solo la revisión de calidad.'
+          );
+        }
+
+        for (let i = 0; i < archivos.length; i++) {
+          informe.textContent = [
+            ...resultados,
+            `Analizando imagen ${i + 1} de ${archivos.length}…`
+          ].join('\n');
+
+          try {
+            const avisos = await calidadFoto(archivos[i]);
+
+            let zona = 'Estancia sin determinar';
+
+            if (clasificar) {
+              const imagen = await comprimir(archivos[i]);
+
+              const salida = await clasificar(
+                imagen,
+                etiquetasIA.map(x => x[1])
+              );
+
+              const mejor = salida[0];
+
+              if (mejor && mejor.score >= 0.40) {
+                zona = etiquetasIA.find(
+                  x => x[1] === mejor.label
+                )?.[0] || zona;
+
+                detectadas.add(zona);
+              }
+            }
+
+            resultados.push(
+              `Imagen ${i + 1}: ${zona}` +
+              (avisos.length ? ' · ' + avisos.join(', ') : '')
+            );
+
+          } catch {
+            resultados.push(
+              `Imagen ${i + 1}: no se pudo analizar.`
+            );
+          }
+        }
+
+        if (clasificar) {
+          const faltan = Object.entries(requisitos())
+            .filter(([zona, total]) =>
+              total > 0 && !detectadas.has(zona)
+            )
+            .map(([zona]) => zona);
+
+          resultados.push(
+            faltan.length
+              ? 'Revisa si faltan fotos de: ' + faltan.join(', ')
+              : 'No se han detectado categorías pendientes.'
+          );
+
+          resultados.push(
+            'Resultado orientativo. La IA puede confundir estancias y no reconstruye su geometría.'
+          );
+        }
+
+        informe.textContent = resultados.join('\n');
+
+      } finally {
+        $('#analizar').disabled = false;
+        $('#publicar').disabled = false;
+        $('#foto').disabled = false;
+      }
+    };
+
+    // Publicación de propiedades.
+
+    $('#formulario').onsubmit = async e => {
+      e.preventDefault();
+
+      const archivos = Array.from($('#foto').files);
+      const aviso = $('#aviso');
+
+      if (!archivos.length || archivos.length > 12) {
+        aviso.textContent =
+          'Selecciona entre 1 y 12 fotografías.';
+        return;
+      }
+
+      $('#publicar').disabled = true;
+      $('#analizar').disabled = true;
+
+      aviso.textContent = 'Preparando fotografías…';
+
+      try {
+        const anuncio = Object.fromEntries(
+          new FormData(e.target)
+        );
+
+        const fotos = [];
+
+        for (const archivo of archivos) {
+          fotos.push(await comprimir(archivo));
+        }
+
+        anuncio.foto = fotos[0];
+        anuncio.galeria = fotos.slice(1);
+        anuncio.visita = [];
+
+        if ($('#activar-visita').checked) {
+          const filas = filasVisita();
+          const faltan = estadoVisita();
+
+          if (faltan.length) {
+            throw new Error(
+              'Faltan panorámicas de: ' + faltan.join(', ') +
+              '. También puedes publicar sin visita virtual.'
+            );
+          }
+
+          if (filas.length < 2) {
+            throw new Error(
+              'Añade al menos dos panorámicas.'
+            );
+          }
+
+          if (!$('#confirmar-360').checked) {
+            throw new Error(
+              'Confirma que las panorámicas son reales.'
+            );
+          }
+
+          for (const [i, fila] of filas.entries()) {
+            const zona = fila.querySelector('select').value;
+
+            const nombre = fila
+              .querySelector('input[type=text]')
+              .value.trim() || `${zona} ${i + 1}`;
+
+            const archivo = fila
+              .querySelector('input[type=file]')
+              .files[0];
+
+            if (!archivo) {
+              throw new Error('Falta la panorámica de ' + nombre);
+            }
+
+            aviso.textContent =
+              `Preparando estancia ${i + 1} de ${filas.length}…`;
+
+            anuncio.visita.push({
+              zona,
+              nombre,
+              foto: await comprimir(archivo, true)
+            });
+          }
+        }
+
+        const cuerpo = JSON.stringify(anuncio);
+
+        if (new Blob([cuerpo]).size > 11.5 * 1024 * 1024) {
+          throw new Error(
+            'El anuncio ocupa demasiado. Reduce las fotografías.'
+          );
+        }
+
+        aviso.textContent = 'Publicando propiedad…';
+
+        await api('/api/propiedades', {
+          method: 'POST',
+          body: cuerpo
+        });
+
+        e.target.reset();
+
+        limpiarPrevias();
+
+        $('#escenas').replaceChildren();
+        $('#editor-visita').hidden = true;
+        $('#informe').hidden = true;
+
+        estadoVisita();
+
+        aviso.textContent = 'Propiedad publicada correctamente.';
+
+        await cargar();
+
+        location.hash = 'venta';
+
+      } catch (error) {
+        aviso.textContent = error.message;
+
+      } finally {
+        $('#publicar').disabled = false;
+        $('#analizar').disabled = false;
+      }
+    };
+
+    // Menú y navegación.
+
+    function menu(abierto) {
       $('#menu').classList.toggle('abierto', abierto);
       $('#velo').hidden = !abierto;
-    };
+
+      $('#abrir').setAttribute(
+        'aria-expanded',
+        String(abierto)
+      );
+    }
+
     $('#abrir').onclick = () => menu(true);
     $('#velo').onclick = () => menu(false);
     $('#menu').onclick = () => menu(false);
-    document.addEventListener('keydown', (e) => e.key === 'Escape' && menu(false));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') menu(false);
+    });
 
     function navegar() {
-      const actual = location.hash.slice(1) || 'home';
-      document.querySelectorAll('main section').forEach((s) => (s.hidden = s.id !== actual));
-      document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('activo', a.hash === '#' + actual));
+      const solicitado = location.hash.slice(1);
+
+      const paginas = [
+        'home', 'venta', 'vender',
+        'favoritos', 'info', 'donde'
+      ];
+
+      const actual = paginas.includes(solicitado)
+        ? solicitado
+        : 'home';
+
+      document.querySelectorAll('main > section')
+        .forEach(s => s.hidden = s.id !== actual);
+
+      document.querySelectorAll('nav a')
+        .forEach(a => a.classList.toggle(
+          'activo',
+          a.hash === '#' + actual
+        ));
+
       scrollTo(0, 0);
     }
+
     addEventListener('hashchange', navegar);
 
-    for (const t of tipos) $('[name=tipo]').add(new Option(t));
+    tipos.forEach(tipo => {
+      $('[name=tipo]').add(new Option(tipo));
+    });
+
     $('#categorias').innerHTML = ['Todo', ...tipos]
-      .map((t) => `<button class="${t === 'Todo' ? 'activo' : ''}">${t}</button>`)
-      .join('');
-    $('#categorias').onclick = (e) => {
+      .map(t => `
+        <button class="${t === 'Todo' ? 'activo' : ''}">
+          ${t}
+        </button>
+      `).join('');
+
+    $('#categorias').onclick = e => {
       if (e.target.tagName !== 'BUTTON') return;
-      categoria = e.target.textContent;
-      for (const b of $('#categorias').children) b.classList.toggle('activo', b === e.target);
+
+      categoria = e.target.textContent.trim();
+
+      Array.from($('#categorias').children)
+        .forEach(b => b.classList.toggle(
+          'activo',
+          b === e.target
+        ));
+
       render();
     };
-    ['#buscar', '#maximo', '#minimo', '#orden'].forEach((s) => $(s).addEventListener('input', render));
+
+    ['#buscar', '#maximo', '#minimo', '#orden']
+      .forEach(s => $(s).addEventListener('input', render));
 
     navegar();
     cargar();
+
   </script>
+
 </body>
 </html>

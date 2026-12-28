@@ -96,7 +96,7 @@
 
     .marca img {
       display: block;
-      width: min(230px, 62vw);
+      width: min(250px, 65vw);
       height: auto;
     }
 
@@ -513,7 +513,7 @@
 
     <a class="marca" href="#home">
       <img
-        src="/logo.jpeg"
+        src="/IMG_6715.jpeg"
         alt="Eurogestión Revaloriza"
         onerror="this.hidden=true; document.getElementById('marca-texto').hidden=false">
       <span class="marca-texto" id="marca-texto" hidden>
@@ -1573,8 +1573,6 @@
         .addEventListener('change', estadoVisita);
     });
 
-    // Análisis orientativo de iluminación y nitidez.
-
     async function calidadFoto(archivo) {
       const img = await abrirImagen(archivo);
 
@@ -1640,8 +1638,6 @@
         img.close?.();
       }
     }
-
-    // IA de reconocimiento de estancias.
 
     const etiquetasIA = [
       ['Salón', 'living room with a sofa'],
@@ -1792,8 +1788,6 @@
       }
     };
 
-    // Publicación de propiedades.
-
     $('#formulario').onsubmit = async e => {
       e.preventDefault();
 
@@ -1914,8 +1908,6 @@
         $('#analizar').disabled = false;
       }
     };
-
-    // Menú y navegación.
 
     function menu(abierto) {
       $('#menu').classList.toggle('abierto', abierto);
